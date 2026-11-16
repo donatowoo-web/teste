@@ -29,7 +29,7 @@ const estilos = {
   note: styles.formNote,
 };
 
-/** Caixa do formulário: o formulário geral com o campo "campanha" e o botão CANDIDATAR-ME. */
+/** Caixa do formulário: o formulário geral com o campo "campanha" e o botão QUERO O PROJETO. */
 export default function CampanhaForm() {
   return (
     <div className={styles.cartao}>
@@ -37,8 +37,8 @@ export default function CampanhaForm() {
         styles={estilos}
         formId="lead_geral"
         campanha={CAMPANHA_ID}
-        textoEnviar="CANDIDATAR-ME"
-        notaEnvio="CANDIDATURAS ATÉ 16 DE DEZEMBRO"
+        textoEnviar="QUERO O PROJETO"
+        notaEnvio="OFERTAS ATÉ 16 DE DEZEMBRO"
       />
     </div>
   );

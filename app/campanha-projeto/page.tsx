@@ -13,7 +13,7 @@ import styles from "./campanha.module.css";
 export const metadata: Metadata = {
   title: "Evaplace × Esquadro | Projeto descontado na obra",
   description:
-    "Se construir com a Evaplace, oferecemos até 100% do projeto de arquitetura e especialidades. Candidaturas até 16 de dezembro.",
+    "Se construir com a Evaplace, oferecemos até 100% do projeto de arquitetura e especialidades. Ofertas até 16 de dezembro.",
   robots: { index: false, follow: false },
   // O rodapé tem os telefones em texto, sem link: impede o iOS de os transformar em links.
   formatDetection: { telephone: false, address: false, email: false },
@@ -70,7 +70,7 @@ export default function CampanhaProjetoPage() {
             <p className={styles.selo}>BLACK FRIDAY</p>
             <h1 className={styles.heroTitulo}>Se construir com a Evaplace, oferecemos até 100% do projeto.</h1>
             <p className={styles.heroTexto}>
-              Projeto de arquitetura e especialidades. Candidaturas até 16 de dezembro.
+              Projeto de arquitetura e especialidades. Ofertas até 16 de dezembro.
             </p>
           </div>
         </section>
@@ -155,12 +155,12 @@ export default function CampanhaProjetoPage() {
         <section className={`${styles.faixa} ${styles.faixaCinza}`}>
           <div className={`${styles.dentro} ${styles.chamada}`} data-chamada>
             <h2 className={styles.chamadaTitulo}>Se construir com a Evaplace, oferecemos até 100% do projeto.</h2>
-            <BotaoFormulario>CANDIDATAR-ME</BotaoFormulario>
-            <p className={styles.chamadaPrazo}>CANDIDATURAS ATÉ 16 DE DEZEMBRO</p>
+            <BotaoFormulario>QUERO O PROJETO</BotaoFormulario>
+            <p className={styles.chamadaPrazo}>OFERTAS ATÉ 16 DE DEZEMBRO</p>
           </div>
         </section>
 
-        <BarraFixa>CANDIDATAR-ME</BarraFixa>
+        <BarraFixa>QUERO O PROJETO</BarraFixa>
       </CampanhaGate>
 
       <footer className={styles.rodape}>

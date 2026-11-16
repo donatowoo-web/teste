@@ -17,7 +17,7 @@ function irParaFormulario(e: React.MouseEvent) {
   }
 }
 
-/** Botão «CANDIDATAR-ME» da caixa de fecho: abre o formulário em popup, sem sair do sítio. */
+/** Botão «QUERO O PROJETO» da caixa de fecho: abre o formulário em popup, sem sair do sítio. */
 export function BotaoFormulario({ children }: { children: ReactNode }) {
   const abrirPopup = (e: React.MouseEvent) => {
     e.preventDefault();
