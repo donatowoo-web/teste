@@ -1320,13 +1320,15 @@ export default function BackofficePage() {
   async function pollDeployStatus(since: string) {
     const stateLabels: Record<string, string> = {
       QUEUED: "Na fila...",
-      BUILDING: "A construir site...",
+      BUILDING: "A construir e enviar o site (demora 10-15 min)...",
       READY: "Publicado com sucesso!",
       ERROR: "Erro na publicacao",
       CANCELED: "Publicacao cancelada",
     };
 
-    for (let i = 0; i < 60; i++) { // poll up to ~5 min
+    // O envio por FTP reenvia ~1000 ficheiros e demora ~10-13 min: esperar ate 30 min
+    // (antes desistia aos 5 min e mostrava "Timeout" com a publicacao ainda a correr).
+    for (let i = 0; i < 360; i++) {
       await new Promise((r) => setTimeout(r, 5000));
       try {
         const res = await fetch(`/api/deploy-status.php?since=${encodeURIComponent(since)}`);
@@ -1341,7 +1343,7 @@ export default function BackofficePage() {
       } catch { /* continue polling */ }
     }
     setDeployState("");
-    showStatus("Timeout — verifica o estado no GitHub (Actions)", true);
+    showStatus("Ainda a publicar ha mais de 30 min — verifica o estado no GitHub (Actions)", true);
     setDeploying(false);
   }
 

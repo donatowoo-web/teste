@@ -5,7 +5,7 @@
 1. Abre `https://www.evaplace.pt/backoffice/` e entra.
 2. Escreve/edita o artigo e **Guarda** (fica no Sanity).
 3. Carrega em **Publicar**.
-4. Aguarda ~2-4 minutos — a barra mostra "Na fila → A construir → Publicado com sucesso!".
+4. Aguarda ~10-15 minutos (o envio por FTP é lento) — a barra mostra "Na fila → A construir e enviar → Publicado com sucesso!". Não carregues outra vez em Publicar enquanto corre.
 5. O artigo está em evaplace.pt. Fim.
 
 Não precisas de FileZilla nem de ter o PC ligado: quem constrói e envia o site
