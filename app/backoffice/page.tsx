@@ -1320,7 +1320,7 @@ export default function BackofficePage() {
   async function pollDeployStatus(since: string) {
     const stateLabels: Record<string, string> = {
       QUEUED: "Na fila...",
-      BUILDING: "A construir e enviar o site (demora 10-15 min)...",
+      BUILDING: "A construir e enviar o site (1-2 min)…",
       READY: "Publicado com sucesso!",
       ERROR: "Erro na publicacao",
       CANCELED: "Publicacao cancelada",
