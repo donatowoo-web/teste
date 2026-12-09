@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { getProjetos } from "../../lib/getProjetos";
 import ProjetoClient from "./ProjetoClient";
+import { cortarDescricao } from "@/app/lib/descricoes";
 
 export async function generateStaticParams() {
   const projetos = await getProjetos();
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: `${projeto.titulo} | EVAPLACE`,
-    description: projeto.descricao,
+    description: cortarDescricao(projeto.descricao) || undefined,
     alternates: { canonical: `https://www.evaplace.pt/projetos/${slug}/` },
   };
 }

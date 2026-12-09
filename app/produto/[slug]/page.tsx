@@ -9,6 +9,7 @@ import { getCasas } from "../../lib/getCasas";
 import { getRandomCasas } from "../../lib/getRandomCasas";
 
 import styles from "./casa.module.css";
+import { cortarDescricao } from "@/app/lib/descricoes";
 
 const BASE_URL = "https://www.evaplace.pt";
 
@@ -30,7 +31,7 @@ export async function generateMetadata({
 
   return {
     title: `${casa.nomeProjeto} | EVAPLACE`,
-    description: casa.descricao,
+    description: cortarDescricao(casa.descricao) || undefined,
     alternates: {
       canonical: `${BASE_URL}/produto/${slug}`,
     },

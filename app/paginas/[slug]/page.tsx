@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import styles from "./pagina.module.css";
 import PageSections from "./PageSections";
 import { PAGINAS_RETIRADAS } from "../../lib/paginasRetiradas";
+import { cortarDescricao, primeiroParagrafoHtml } from "@/app/lib/descricoes";
 
 export const dynamicParams = false;
 
@@ -30,11 +31,24 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const page: PageDoc | null = await client.fetch(
-    `*[_type == "page" && slug.current == $slug && published == true && !(_id in path("drafts.**"))][0]{ title }`,
+    `*[_type == "page" && slug.current == $slug && published == true && !(_id in path("drafts.**"))][0]{ title, sectionsData }`,
     { slug }
   );
+  // 1.º parágrafo com ≥ 80 caracteres do texto da página (as secções HTML).
+  let description = "";
+  try {
+    const secoes: Array<{ type?: string; content?: string }> = page?.sectionsData ? JSON.parse(page.sectionsData) : [];
+    for (const sec of secoes) {
+      if (sec.type !== "html") continue;
+      description = cortarDescricao(primeiroParagrafoHtml(sec.content));
+      if (description) break;
+    }
+  } catch {
+    description = "";
+  }
   return {
     title: page ? `${page.title} | EVAPLACE` : "Página",
+    ...(description ? { description } : {}),
     alternates: { canonical: `https://www.evaplace.pt/paginas/${slug}/` },
   };
 }

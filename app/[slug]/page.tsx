@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Metadata } from "next";
 import styles from "../artigo.module.css";
 import MultiStepFormBlog from "../components/MultiStepFormBlog";
+import { descricaoDoArtigo } from "@/app/lib/descricoes";
 
 export const dynamicParams = false;
 
@@ -22,6 +23,7 @@ export async function generateStaticParams() {
 
 type Post = {
   title: string;
+  excerpt?: string;
   publishedAt?: string;
   body?: any;
   mainImage?: { asset?: { url: string } };
@@ -34,6 +36,7 @@ const postQuery = `
   !(_id in path("drafts.**"))
 ][0]{
   title,
+  excerpt,
   publishedAt,
   mainImage { asset-> { url } },
   "body": coalesce(content, body)[]{
@@ -51,27 +54,6 @@ const postQuery = `
 }
 `;
 
-// Extrair texto do primeiro parágrafo do Portable Text
-function getFirstParagraph(body: any[]): string {
-  if (!body || !Array.isArray(body)) return "";
-
-  const firstBlock = body.find(
-    (block) =>
-      block._type === "block" &&
-      block.style === "normal" &&
-      block.children?.some((c: any) => c.text?.trim().length > 20)
-  );
-
-  if (!firstBlock || !firstBlock.children) return "";
-
-  const text = firstBlock.children
-    .filter((child: any) => child._type === "span")
-    .map((child: any) => child.text)
-    .join("");
-
-  return text.length > 160 ? text.substring(0, 157) + "..." : text;
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -88,7 +70,8 @@ export async function generateMetadata({
     return { title: "Artigo não encontrado | EVAPLACE" };
   }
 
-  const description = getFirstParagraph(post.body);
+  // Resumo do Sanity; se vazio, 1.º parágrafo com ≥ 80 caracteres; cortado a ~155 numa palavra inteira.
+  const description = descricaoDoArtigo(post);
 
   return {
     title: `${post.title} | EVAPLACE`,
