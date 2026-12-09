@@ -3,6 +3,9 @@ import { PortableText, PortableTextComponents } from "@portabletext/react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Metadata } from "next";
+import JsonLd from "@/app/components/JsonLd";
+import { jsonLdArtigo, jsonLdMigalhas } from "@/app/lib/jsonld";
+import { imagemOg } from "@/app/lib/social";
 import styles from "../artigo.module.css";
 import MultiStepFormBlog from "../components/MultiStepFormBlog";
 import { descricaoDoArtigo } from "@/app/lib/descricoes";
@@ -27,6 +30,7 @@ type Post = {
   title: string;
   excerpt?: string;
   publishedAt?: string;
+  _updatedAt?: string;
   body?: any;
   mainImage?: { asset?: { url: string } };
 };
@@ -40,6 +44,7 @@ const postQuery = `
   title,
   excerpt,
   publishedAt,
+  _updatedAt,
   mainImage { asset-> { url } },
   "body": coalesce(content, body)[]{
     ...,
@@ -353,6 +358,22 @@ export default async function ArtigoPage({
 
   return (
     <main className={styles.blogMain}>
+      <JsonLd
+        dados={[
+          jsonLdArtigo({
+            url: urlFinal(decodedSlug),
+            titulo: post.title,
+            imagem: imagemOg(post.mainImage?.asset?.url).url, // a mesma do og:image
+            publicadoEm: post.publishedAt,
+            atualizadoEm: post._updatedAt,
+          }),
+          jsonLdMigalhas([
+            { nome: "Início", url: urlFinal() },
+            { nome: "Blog", url: urlFinal("blog") },
+            { nome: post.title, url: urlFinal(decodedSlug) },
+          ]),
+        ]}
+      />
       <article className={styles.blogArticle}>
         <h1>{post.title}</h1>
 

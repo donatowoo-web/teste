@@ -14,6 +14,9 @@ import { comSocial } from "@/app/lib/social";
 
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import H1Oculto from "../../components/H1Oculto";
+import JsonLd from "../../components/JsonLd";
+import { jsonLdImagens, jsonLdMigalhas } from "@/app/lib/jsonld";
+import { urlAbsoluto } from "@/app/lib/social";
 
 export async function generateStaticParams() {
   const casas = await getCasas();
@@ -103,6 +106,17 @@ export default async function CasaDetalhePage({
   return (
     <main className={styles.wrapper}>
       <H1Oculto>{casa.nomeProjeto}</H1Oculto>
+      {/* Só migalhas e fotos: sem Product nem preço (decisão do José, ponto 6) */}
+      <JsonLd
+        dados={[
+          jsonLdMigalhas([
+            { nome: "Início", url: urlFinal() },
+            { nome: "Casas", url: urlFinal("casas-lsf-madeira") },
+            { nome: casa.nomeProjeto, url: urlFinal("produto", decodeURIComponent(slug)) },
+          ]),
+          ...jsonLdImagens(imagens.map(urlAbsoluto), casa.nomeProjeto),
+        ]}
+      />
       {/* HERO */}
       <section className={styles.heroWrap}>
         {/* DESKTOP sticky */}

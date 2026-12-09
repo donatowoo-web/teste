@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import MultiStepForm from "../components/MultiStepForm";
 import styles from "./zonas.module.css";
+import { ZONAS_LSF as LSF, ZONAS_MADEIRA as MADEIRA, type GrupoZona } from "@/app/lib/zonas";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
 
@@ -13,108 +14,7 @@ export const metadata: Metadata = comSocial({
   },
 });
 
-// Nomes de concelho em lista simples, de propósito: as expressões-alvo do tipo
-// "construção de casas em aço leve em [concelho]" pertencem às landing pages
-// locais em /paginas/. Repeti-las aqui canibalizava-as.
-const LSF: { distrito: string; concelhos: string[] }[] = [
-  {
-    distrito: "Porto",
-    concelhos: [
-      "Amarante",
-      "Felgueiras",
-      "Gondomar",
-      "Lousada",
-      "Maia",
-      "Matosinhos",
-      "Paços de Ferreira",
-      "Paredes",
-      "Penafiel",
-      "Porto",
-      "Póvoa de Varzim",
-      "Santo Tirso",
-      "Trofa",
-      "Valongo",
-      "Vila do Conde",
-      "Vila Nova de Gaia",
-    ],
-  },
-  {
-    distrito: "Braga",
-    concelhos: [
-      "Barcelos",
-      "Braga",
-      "Esposende",
-      "Fafe",
-      "Guimarães",
-      "Vila Nova de Famalicão",
-      "Vizela",
-    ],
-  },
-  {
-    distrito: "Aveiro",
-    concelhos: ["Espinho", "Santa Maria da Feira"],
-  },
-];
-
-const MADEIRA: { distrito: string; concelhos: string[] }[] = [
-  {
-    distrito: "Porto",
-    concelhos: ["Baião", "Marco de Canaveses"],
-  },
-  {
-    distrito: "Braga",
-    concelhos: [
-      "Amares",
-      "Cabeceiras de Basto",
-      "Celorico de Basto",
-      "Póvoa de Lanhoso",
-      "Terras de Bouro",
-      "Vieira do Minho",
-      "Vila Verde",
-    ],
-  },
-  {
-    distrito: "Viana do Castelo",
-    concelhos: [
-      "Arcos de Valdevez",
-      "Caminha",
-      "Paredes de Coura",
-      "Ponte da Barca",
-      "Ponte de Lima",
-      "Valença",
-      "Viana do Castelo",
-      "Vila Nova de Cerveira",
-    ],
-  },
-  {
-    distrito: "Vila Real",
-    concelhos: [
-      "Mesão Frio",
-      "Mondim de Basto",
-      "Peso da Régua",
-      "Ribeira de Pena",
-      "Santa Marta de Penaguião",
-      "Vila Pouca de Aguiar",
-      "Vila Real",
-    ],
-  },
-  {
-    distrito: "Aveiro",
-    concelhos: [
-      "Arouca",
-      "Aveiro",
-      "Castelo de Paiva",
-      "Estarreja",
-      "Murtosa",
-      "Oliveira de Azeméis",
-      "Ovar",
-      "São João da Madeira",
-      "Vale de Cambra",
-    ],
-  },
-];
-
-function Distritos({ grupos }: { grupos: { distrito: string; concelhos: string[] }[] }) {
+function Distritos({ grupos }: { grupos: GrupoZona[] }) {
   return (
     <div className={styles.districts}>
       {grupos.map((g) => (
