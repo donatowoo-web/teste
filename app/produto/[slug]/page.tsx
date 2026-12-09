@@ -9,6 +9,8 @@ import { getCasas } from "../../lib/getCasas";
 import { getRandomCasas } from "../../lib/getRandomCasas";
 
 import styles from "./casa.module.css";
+import { cortarDescricao } from "@/app/lib/descricoes";
+
 import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export async function generateStaticParams() {
@@ -29,7 +31,7 @@ export async function generateMetadata({
 
   return {
     title: `${casa.nomeProjeto} | EVAPLACE`,
-    description: casa.descricao,
+    description: cortarDescricao(casa.descricao) || undefined,
     alternates: {
       canonical: urlFinal("produto", decodeURIComponent(slug)),
     },
