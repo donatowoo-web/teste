@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./servicos.module.css";
 import { tc } from "../lib/copy";
-import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const metadata: Metadata = comSocial({
   title: "Serviços | EVAPLACE - Construção em Aço Leve LSF",

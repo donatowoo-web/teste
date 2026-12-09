@@ -2,8 +2,8 @@ import Image from "next/image";
 import { getCasas } from "../lib/getCasas";
 import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./casas.module.css";
-import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const metadata = comSocial({
   title: "Casas em Aço Leve LSF | EVAPLACE",

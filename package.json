@@ -10,9 +10,9 @@
     "lint": "eslint",
     "test": "node --test tests/*.test.ts",
     "verificar:sitemap": "node scripts/seo/verificar-sitemap.mjs",
+    "verificar:og": "node scripts/seo/verificar-open-graph.mjs",
     "relatorio:descriptions": "node scripts/seo/relatorio-descriptions.mjs",
-    "verificar:canonicas": "node scripts/seo/verificar-canonicas.mjs",
-    "verificar:og": "node scripts/seo/verificar-open-graph.mjs"
+    "verificar:canonicas": "node scripts/seo/verificar-canonicas.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.1.6",

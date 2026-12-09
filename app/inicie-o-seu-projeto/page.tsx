@@ -4,8 +4,8 @@ import FadeInOnScroll from "../components/FadeInOnScroll";
 import BgSlideshow from "./BgSlideshow";
 import FaqSection from "./FaqSection";
 import styles from "./inicie.module.css";
-import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const metadata = comSocial({
   title: "Inicie o Seu Projeto | EVAPLACE - Construção em Aço Leve LSF",
