@@ -3,6 +3,7 @@ import { getProjetos } from "../../lib/getProjetos";
 import ProjetoClient from "./ProjetoClient";
 import { cortarDescricao } from "@/app/lib/descricoes";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
 export async function generateStaticParams() {
   const projetos = await getProjetos();
@@ -22,11 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
-  return {
-    title: `${projeto.titulo} | EVAPLACE`,
-    description: cortarDescricao(projeto.descricao) || undefined,
-    alternates: { canonical: urlFinal("projetos", decodeURIComponent(slug)) },
-  };
+  return comSocial(
+    {
+      title: `${projeto.titulo} | EVAPLACE`,
+      description: cortarDescricao(projeto.descricao) || undefined,
+      alternates: { canonical: urlFinal("projetos", decodeURIComponent(slug)) },
+    },
+    { imagem: projeto.thumbnail || projeto.imagens?.[0] }
+  );
 }
 
 export default async function ProjetoPage({ params }: { params: Promise<{ slug: string }> }) {

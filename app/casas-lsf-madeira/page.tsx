@@ -2,17 +2,18 @@ import Image from "next/image";
 import { getCasas } from "../lib/getCasas";
 import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./casas.module.css";
+import { comSocial } from "@/app/lib/social";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import H1Oculto from "../components/H1Oculto";
 
-export const metadata = {
+export const metadata = comSocial({
   title: "Casas em Aço Leve LSF | EVAPLACE",
   description:
     "Explore os nossos modelos de casas em aço leve (LSF - Light Steel Frame). Estrutura metálica galvanizada, arquitetura moderna e máxima eficiência energética em Portugal.",
   alternates: {
     canonical: urlFinal("casas-lsf-madeira"),
   },
-};
+});
 
 export default async function CasasLSFPage() {
   const casas = await getCasas();

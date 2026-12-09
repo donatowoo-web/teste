@@ -10,6 +10,7 @@ import { getRandomCasas } from "../../lib/getRandomCasas";
 
 import styles from "./casa.module.css";
 import { cortarDescricao } from "@/app/lib/descricoes";
+import { comSocial } from "@/app/lib/social";
 
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import H1Oculto from "../../components/H1Oculto";
@@ -30,13 +31,22 @@ export async function generateMetadata({
 
   if (!casa) return { title: "Casa | EVAPLACE" };
 
-  return {
-    title: `${casa.nomeProjeto} | EVAPLACE`,
-    description: cortarDescricao(casa.descricao) || undefined,
-    alternates: {
-      canonical: urlFinal("produto", decodeURIComponent(slug)),
+  // Foto principal da casa: a mesma que a página mostra em grande (a galeria sem plantas).
+  const fotoPrincipal =
+    (casa.galeria && casa.galeria.length > 0 ? casa.galeria : [casa.thumbnail]).find(
+      (src) => Boolean(src) && !src.startsWith("/plantas/")
+    ) || casa.thumbnail;
+
+  return comSocial(
+    {
+      title: `${casa.nomeProjeto} | EVAPLACE`,
+      description: cortarDescricao(casa.descricao) || undefined,
+      alternates: {
+        canonical: urlFinal("produto", decodeURIComponent(slug)),
+      },
     },
-  };
+    { imagem: fotoPrincipal }
+  );
 }
 
 export default async function CasaDetalhePage({

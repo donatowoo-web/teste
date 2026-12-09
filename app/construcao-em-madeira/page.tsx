@@ -5,6 +5,7 @@ import styles from "./construcao-madeira.module.css";
 import FeaturesSection from "./FeaturesSection";
 import ZonasCta from "../components/ZonasCta";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
 type Post = {
   title: string;
@@ -18,29 +19,22 @@ type Post = {
   publishedAt?: string;
 };
 
-export const metadata = {
+// O texto de partilha (og/twitter) já existia e mantém-se; o título não leva o «| EVAPLACE»
+// porque o nome do site vai em og:site_name.
+export const metadata = comSocial({
   title: "Construção em Madeira para Projetos Turísticos | EVAPLACE",
   description:
     "Construção em madeira para projetos turísticos em Portugal. Soluções sólidas com materiais duráveis para alojamento local, glamping e turismo rural.",
   keywords:
     "construção em madeira, projetos turísticos, alojamento local, glamping, turismo rural, casas em madeira, Portugal",
-  openGraph: {
-    title: "Construção em Madeira para Projetos Turísticos | EVAPLACE",
-    description:
-      "Soluções de construção em madeira para projetos turísticos. Materiais duráveis, design contemporâneo e rentabilidade garantida.",
-    images: ["/madeira/hero-madeira.jpg"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Construção em Madeira para Projetos Turísticos | EVAPLACE",
-    description:
-      "Soluções de construção em madeira para projetos turísticos. Materiais duráveis, design contemporâneo e rentabilidade garantida.",
-    images: ["/madeira/hero-madeira.jpg"],
-  },
   alternates: {
     canonical: urlFinal("construcao-em-madeira"),
   },
-};
+}, {
+  descricao:
+    "Soluções de construção em madeira para projetos turísticos. Materiais duráveis, design contemporâneo e rentabilidade garantida.",
+  imagem: "/madeira/hero-madeira.jpg",
+});
 
 const FEATURES = [
   "Materiais duráveis",
