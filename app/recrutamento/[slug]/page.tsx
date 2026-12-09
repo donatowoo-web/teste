@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import CandidaturaPopup from "@/app/components/CandidaturaPopup";
 import styles from "../recrutamento.module.css";
 import { Metadata } from "next";
-
-const BASE_URL = "https://www.evaplace.pt";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export async function generateMetadata({
   params,
@@ -25,7 +24,7 @@ export async function generateMetadata({
     title: `${job.title} | EVAPLACE`,
     description: job.description,
     alternates: {
-      canonical: `${BASE_URL}/recrutamento/${slug}`,
+      canonical: urlFinal("recrutamento", decodeURIComponent(slug)),
     },
   };
 }

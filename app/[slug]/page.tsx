@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Metadata } from "next";
 import styles from "../artigo.module.css";
 import MultiStepFormBlog from "../components/MultiStepFormBlog";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const dynamicParams = false;
 
@@ -92,6 +93,7 @@ export async function generateMetadata({
 
   return {
     title: `${post.title} | EVAPLACE`,
+    alternates: { canonical: urlFinal(decodedSlug) },
     description:
       description || `Leia o artigo "${post.title}" no blog da EVAPLACE.`,
     openGraph: {
