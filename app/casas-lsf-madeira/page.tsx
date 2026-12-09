@@ -3,6 +3,7 @@ import { getCasas } from "../lib/getCasas";
 import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./casas.module.css";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import H1Oculto from "../components/H1Oculto";
 
 export const metadata = {
   title: "Casas em Aço Leve LSF | EVAPLACE",
@@ -17,6 +18,7 @@ export default async function CasasLSFPage() {
   const casas = await getCasas();
   return (
     <main className={styles.wrapper}>
+      <H1Oculto>Modelos de casas em aço leve e madeira</H1Oculto>
       {/* espaço equivalente ao antigo h1 */}
       <div className={styles.topSpacer} />
 

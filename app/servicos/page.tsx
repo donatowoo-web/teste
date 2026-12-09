@@ -3,6 +3,7 @@ import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./servicos.module.css";
 import { tc } from "../lib/copy";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import H1Oculto from "../components/H1Oculto";
 
 export const metadata: Metadata = {
   title: "Serviços | EVAPLACE - Construção em Aço Leve LSF",
@@ -25,6 +26,7 @@ const SERVICOS = [
 export default function ServicosPage() {
   return (
     <main className={styles.page}>
+      <H1Oculto>Os nossos serviços: projeto, licenciamento e construção</H1Oculto>
       <section className={styles.container}>
         <div className={styles.grid}>
           {SERVICOS.map((s, i) => (

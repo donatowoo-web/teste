@@ -12,6 +12,7 @@ import styles from "./casa.module.css";
 import { cortarDescricao } from "@/app/lib/descricoes";
 
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import H1Oculto from "../../components/H1Oculto";
 
 export async function generateStaticParams() {
   const casas = await getCasas();
@@ -57,7 +58,9 @@ export default async function CasaDetalhePage({
   const CardContent = (
     <>
       <div className={styles.badge}>Projeto Personalizável</div>
-      <h1 className={styles.title}>{casa.nomeProjeto}</h1>
+      {/* O cartão aparece duas vezes no HTML (desktop e telemóvel), por isso o título não pode
+          ser h1: o h1 único da página é o <H1Oculto> no início do <main>. */}
+      <div className={`${styles.title} ${styles.titleCartao}`}>{casa.nomeProjeto}</div>
 
       <div className={styles.grid}>
         <div className={styles.metric}>
@@ -89,6 +92,7 @@ export default async function CasaDetalhePage({
 
   return (
     <main className={styles.wrapper}>
+      <H1Oculto>{casa.nomeProjeto}</H1Oculto>
       {/* HERO */}
       <section className={styles.heroWrap}>
         {/* DESKTOP sticky */}

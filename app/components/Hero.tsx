@@ -78,11 +78,13 @@ export default function Hero() {
 
       <div ref={contentRef} className={styles.inner}>
         <div className={styles.container}>
-          <p className={styles.kicker}>{tc("home.hero.kicker")}</p>
+          {/* H1 da página (SEO): a etiqueta «Casas em aço leve e madeira». O título grande
+              é um parágrafo; o aspeto de ambos mantém-se (ver .kicker e .title no CSS). */}
+          <h1 className={styles.kicker}>{tc("home.hero.kicker")}</h1>
 
-          <h1 className={styles.title}>
+          <p className={styles.title}>
             <SplitWords text={tc("home.hero.titulo")} />
-          </h1>
+          </p>
 
           <div className={styles.blocksWrap}>
             <div className={styles.blocks}>
