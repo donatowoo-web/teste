@@ -1,4 +1,13 @@
 # ================================
+# Tipo MIME das imagens .webp
+# O servidor enviava os .webp sem Content-Type; o Facebook/LinkedIn
+# podem recusar a pré-visualização (og:image) sem ele.
+# ================================
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+</IfModule>
+
+# ================================
 # REDIRECTS 301 - endereços antigos + prefixo /en/
 # ================================
 <IfModule mod_rewrite.c>
