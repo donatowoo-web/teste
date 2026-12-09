@@ -5,14 +5,13 @@ import styles from "./construcao-lsf.module.css";
 import FAQAccordion from "./FAQAccordion";
 import ZonasCta from "../components/ZonasCta";
 import { Metadata } from "next";
-
-const BASE_URL = "https://www.evaplace.pt";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const metadata: Metadata = {
   title: "Construção em Aço Leve LSF | EVAPLACE",
   description: "Construção em aço leve (LSF - Light Steel Frame). Estrutura metálica galvanizada, construção rápida, eficiente e sustentável em Portugal.",
   alternates: {
-    canonical: `${BASE_URL}/construcao-em-lsf`,
+    canonical: urlFinal("construcao-em-lsf"),
   },
 };
 

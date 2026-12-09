@@ -5,6 +5,7 @@ import styles from "./pagina.module.css";
 import PageSections from "./PageSections";
 import { PAGINAS_RETIRADAS } from "../../lib/paginasRetiradas";
 import { cortarDescricao, primeiroParagrafoHtml } from "@/app/lib/descricoes";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const dynamicParams = false;
 
@@ -49,7 +50,7 @@ export async function generateMetadata({
   return {
     title: page ? `${page.title} | EVAPLACE` : "Página",
     ...(description ? { description } : {}),
-    alternates: { canonical: `https://www.evaplace.pt/paginas/${slug}/` },
+    alternates: { canonical: urlFinal("paginas", decodeURIComponent(slug)) },
   };
 }
 

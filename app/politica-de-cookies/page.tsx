@@ -1,11 +1,10 @@
 import PoliticaCookies from "../components/PoliticaCookies";
 import { Metadata } from "next";
-
-const BASE_URL = "https://www.evaplace.pt";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: `${BASE_URL}/politica-de-cookies`,
+    canonical: urlFinal("politica-de-cookies"),
   },
 };
 

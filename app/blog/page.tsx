@@ -1,14 +1,13 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import { client } from "@/sanity/lib/client";
-
-const BASE_URL = "https://www.evaplace.pt";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const metadata: Metadata = {
   title: "Blog | EVAPLACE - Artigos sobre Construção em Aço Leve LSF",
   description: "Artigos e novidades sobre construção em aço leve (LSF - Light Steel Frame), estruturas metálicas, eficiência energética e tendências de construção em Portugal.",
   alternates: {
-    canonical: `${BASE_URL}/blog`,
+    canonical: urlFinal("blog"),
   },
 };
 

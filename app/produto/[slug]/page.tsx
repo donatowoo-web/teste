@@ -11,7 +11,7 @@ import { getRandomCasas } from "../../lib/getRandomCasas";
 import styles from "./casa.module.css";
 import { cortarDescricao } from "@/app/lib/descricoes";
 
-const BASE_URL = "https://www.evaplace.pt";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export async function generateStaticParams() {
   const casas = await getCasas();
@@ -33,7 +33,7 @@ export async function generateMetadata({
     title: `${casa.nomeProjeto} | EVAPLACE`,
     description: cortarDescricao(casa.descricao) || undefined,
     alternates: {
-      canonical: `${BASE_URL}/produto/${slug}`,
+      canonical: urlFinal("produto", decodeURIComponent(slug)),
     },
   };
 }

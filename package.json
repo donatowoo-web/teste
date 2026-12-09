@@ -10,7 +10,8 @@
     "lint": "eslint",
     "test": "node --test tests/*.test.ts",
     "verificar:sitemap": "node scripts/seo/verificar-sitemap.mjs",
-    "relatorio:descriptions": "node scripts/seo/relatorio-descriptions.mjs"
+    "relatorio:descriptions": "node scripts/seo/relatorio-descriptions.mjs",
+    "verificar:canonicas": "node scripts/seo/verificar-canonicas.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.1.6",

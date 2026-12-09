@@ -5,7 +5,7 @@ import styles from "../recrutamento.module.css";
 import { Metadata } from "next";
 import { cortarDescricao } from "@/app/lib/descricoes";
 
-const BASE_URL = "https://www.evaplace.pt";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export async function generateMetadata({
   params,
@@ -26,7 +26,7 @@ export async function generateMetadata({
     title: `${job.title} | EVAPLACE`,
     description: cortarDescricao(job.description) || undefined,
     alternates: {
-      canonical: `${BASE_URL}/recrutamento/${slug}`,
+      canonical: urlFinal("recrutamento", decodeURIComponent(slug)),
     },
   };
 }
