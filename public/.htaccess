@@ -60,24 +60,44 @@
   RewriteRule ^recrutamentos/(.*?)/?$ https://www.evaplace.pt/recrutamento/$1/ [R=301,L]
   RewriteRule ^recrutamento-eva-24/?$ https://www.evaplace.pt/recrutamento/ [R=301,L]
 
+  # sitemap_index.xml -> sitemap.xml (era um RedirectPermanent do mod_alias, que
+  # só corre depois destas regras e por isso juntava mais um salto)
+  RewriteRule ^sitemap_index\.xml$ https://www.evaplace.pt/sitemap.xml [R=301,L]
+
   # ================================
-  # Forçar www (juntar evaplace.pt -> www.evaplace.pt, mesmo site)
-  # Tudo o que não seja www.evaplace.pt é redirecionado (301), mantendo o caminho.
+  # Endereço canónico: https://www.evaplace.pt/<caminho>/  (UM só 301)
+  #
+  # O site é exportado com barra no fim (trailingSlash), por isso o único
+  # endereço que responde 200 é https://www.evaplace.pt/<caminho>/.
+  # Tudo o que seja outro endereço salta DIRETAMENTE para esse, num só 301,
+  # em vez de encadear «sem www» → «sem barra» (o Apache fazia estes dois
+  # saltos separados). Os destinos são absolutos e mantêm a query (?utm_…).
+  #
+  # NOTA: o salto http → https acontece antes de este ficheiro ser lido (é
+  # configuração do alojamento: preserva o domínio e o caminho), por isso
+  # daqui só se controlam os saltos de www e da barra. Não há regra de https
+  # neste ficheiro de propósito: seria código que nunca corre e, se o Apache
+  # não indicasse https a este ficheiro, o site entrava em ciclo infinito.
   # ================================
+
+  # /en/... -> /... (antes da regra geral, senão seria «/en/» -> «/» -> com barra)
+  RewriteRule ^en/?$ https://www.evaplace.pt/ [R=301,L]
+  # ficheiros (.pdf, .jpg…) não levam barra no fim
+  RewriteRule ^en/(.+\.[A-Za-z0-9]{1,5})$ https://www.evaplace.pt/$1 [R=301,L]
+  RewriteRule ^en/(.+?)/?$ https://www.evaplace.pt/$1/ [R=301,L]
+
+  # Pasta sem barra no fim (ex.: /construcao-em-lsf, sem ou com www) -> 301 único
+  # para https://www.evaplace.pt/<pasta>/ . Vem antes da regra do www para o
+  # domínio e a barra se corrigirem no mesmo salto.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ https://www.evaplace.pt/$1/ [R=301,L]
+
+  # Qualquer domínio que não seja www.evaplace.pt (evaplace.pt, outros apontados
+  # ao servidor) -> www.evaplace.pt, mantendo o caminho.
   RewriteCond %{HTTP_HOST} !^www\.evaplace\.pt$ [NC]
   RewriteRule ^(.*)$ https://www.evaplace.pt/$1 [R=301,L]
-
-  # Redirect /en para / (homepage)
-  RewriteRule ^en/?$ / [R=301,L]
-
-  # Redirect /en/qualquer-pagina/ para /qualquer-pagina/
-  # Preserva query strings (UTMs, etc.)
-  RewriteCond %{QUERY_STRING} ^(.*)$
-  RewriteRule ^en/(.*)$ /$1 [R=301,L,QSA]
 </IfModule>
-
-# Redirect sitemap_index.xml para sitemap.xml
-RedirectPermanent /sitemap_index.xml /sitemap.xml
 
 # Nunca servir o token do GitHub nem o estado do deploy pela web
 # (compativel com Apache 2.2 e 2.4)
