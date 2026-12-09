@@ -11,6 +11,7 @@ import MultiStepFormBlog from "../components/MultiStepFormBlog";
 import { descricaoDoArtigo } from "@/app/lib/descricoes";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { altDaImagem } from "@/app/lib/altImagens";
 
 export const dynamicParams = false;
 
@@ -52,9 +53,13 @@ const postQuery = `
       _type,
       _key,
       alt,
+      caption,
       asset->{
         _id,
-        url
+        url,
+        altText,
+        title,
+        description
       }
     }
   }
@@ -244,8 +249,9 @@ function reconstructHtml(spans: any[], title: string): string {
   return parts.join("\n");
 }
 
-// Componentes para renderizar o Portable Text
-const components: PortableTextComponents = {
+// Componentes para renderizar o Portable Text. Recebem o título do artigo: é o alt de reserva
+// das imagens de conteúdo que não têm alt nem legenda no Sanity (ver app/lib/altImagens.ts).
+const criarComponentes = (tituloArtigo: string): PortableTextComponents => ({
   types: {
     image: ({ value }) => {
       if (!value?.asset?.url) return null;
@@ -254,7 +260,7 @@ const components: PortableTextComponents = {
         <div style={{ margin: "32px 0" }}>
           <Image
             src={value.asset.url}
-            alt={value.alt || ""}
+            alt={altDaImagem(value, tituloArtigo)}
             width={900}
             height={600}
             style={{
@@ -337,7 +343,7 @@ const components: PortableTextComponents = {
       </a>
     ),
   },
-};
+});
 
 export default async function ArtigoPage({
   params,
@@ -396,7 +402,7 @@ export default async function ArtigoPage({
           </div>
         )}
 
-        <PortableText value={blocks} components={components} />
+        <PortableText value={blocks} components={criarComponentes(post.title)} />
       </article>
     </main>
   );

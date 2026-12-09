@@ -110,7 +110,7 @@ export default function Footer() {
           <div>
             <h4 className={styles.title}>Horário de Funcionamento</h4>
             <div className={styles.textBlock}>
-              <p>Seg a Sexta 9h30 às 18h30</p>
+              <p>Seg a Sexta 9h30–13h00 e 14h00–18h30</p>
               <a
                 href="https://www.google.com/maps/search/Rua+Rio+15,+4475-493+Nogueira/"
                 target="_blank"
