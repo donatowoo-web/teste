@@ -5,15 +5,16 @@ import { getProjetos } from "../lib/getProjetos";
 import styles from "./projetos-eva.module.css";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 export const metadata: Metadata = comSocial({
-  title: "Projetos EVA | EVAPLACE - Construção em Aço Leve e Madeira",
+  title: tituloPagina("Projetos EVA - Construção em Aço Leve e Madeira"),
   description:
     "Explore os nossos projetos de construção em aço leve (LSF) e madeira. Casas, alojamentos e estruturas com design contemporâneo e qualidade garantida.",
   alternates: {
     canonical: urlFinal("projetos-eva"),
   },
-});
+}, { titulo: "Projetos EVA" });
 
 export default async function ProjetosEvaPage() {
   const projetos = await getProjetos();

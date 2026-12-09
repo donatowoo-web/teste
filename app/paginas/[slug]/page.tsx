@@ -7,6 +7,7 @@ import { PAGINAS_RETIRADAS } from "../../lib/paginasRetiradas";
 import { cortarDescricao, primeiroParagrafoHtml } from "@/app/lib/descricoes";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 export const dynamicParams = false;
 
@@ -49,7 +50,7 @@ export async function generateMetadata({
     description = "";
   }
   return comSocial({
-    title: page ? `${page.title} | EVAPLACE` : "Página",
+    title: page ? tituloPagina(page.title) : "Página",
     ...(description ? { description } : {}),
     alternates: { canonical: urlFinal("paginas", decodeURIComponent(slug)) },
   });

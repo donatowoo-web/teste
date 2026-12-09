@@ -12,6 +12,7 @@
     "verificar:sitemap": "node scripts/seo/verificar-sitemap.mjs",
     "verificar:og": "node scripts/seo/verificar-open-graph.mjs",
     "relatorio:descriptions": "node scripts/seo/relatorio-descriptions.mjs",
+    "relatorio:titulos": "node scripts/seo/relatorio-titulos.mjs",
     "verificar:canonicas": "node scripts/seo/verificar-canonicas.mjs",
     "verificar:h1": "node scripts/seo/verificar-h1.mjs"
   },

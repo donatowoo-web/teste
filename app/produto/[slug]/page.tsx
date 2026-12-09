@@ -11,6 +11,7 @@ import { getRandomCasas } from "../../lib/getRandomCasas";
 import styles from "./casa.module.css";
 import { cortarDescricao } from "@/app/lib/descricoes";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import H1Oculto from "../../components/H1Oculto";
@@ -29,7 +30,7 @@ export async function generateMetadata({
   const casas = await getCasas();
   const casa = casas.find((c) => c.slug === slug);
 
-  if (!casa) return { title: "Casa | EVAPLACE" };
+  if (!casa) return { title: tituloPagina("Casa") };
 
   // Foto principal da casa: a mesma que a página mostra em grande (a galeria sem plantas).
   const fotoPrincipal =
@@ -39,13 +40,14 @@ export async function generateMetadata({
 
   return comSocial(
     {
-      title: `${casa.nomeProjeto} | EVAPLACE`,
+      title: tituloPagina(casa.nomeProjeto, casa.tituloSeo),
       description: cortarDescricao(casa.descricao) || undefined,
       alternates: {
         canonical: urlFinal("produto", decodeURIComponent(slug)),
       },
     },
-    { imagem: fotoPrincipal }
+    // og:title = nome do modelo (sem « | Evaplace» nem o título SEO), como antes
+    { titulo: casa.nomeProjeto, imagem: fotoPrincipal }
   );
 }
 

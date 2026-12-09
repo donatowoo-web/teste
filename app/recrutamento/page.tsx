@@ -3,14 +3,15 @@ import { client } from "@/sanity/lib/client";
 import styles from "./recrutamento.module.css";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 export const metadata: Metadata = comSocial({
-  title: "Recrutamento | EVAPLACE - Carreiras em Construção LSF",
+  title: tituloPagina("Recrutamento - Carreiras em Construção LSF"),
   description: "Junta-te à equipa EVAPLACE. Oportunidades de carreira em construção em aço leve (LSF), engenharia e produção. Trabalha connosco em Portugal.",
   alternates: {
     canonical: urlFinal("recrutamento"),
   },
-});
+}, { titulo: "Recrutamento" });
 
 type Job = {
   title: string;

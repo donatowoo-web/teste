@@ -4,6 +4,7 @@ import ProjetoClient from "./ProjetoClient";
 import { cortarDescricao } from "@/app/lib/descricoes";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 export async function generateStaticParams() {
   const projetos = await getProjetos();
@@ -19,17 +20,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!projeto) {
     return {
-      title: "Projeto não encontrado | EVAPLACE",
+      title: tituloPagina("Projeto não encontrado"),
     };
   }
 
   return comSocial(
     {
-      title: `${projeto.titulo} | EVAPLACE`,
+      title: tituloPagina(projeto.titulo, projeto.tituloSeo),
       description: cortarDescricao(projeto.descricao) || undefined,
       alternates: { canonical: urlFinal("projetos", decodeURIComponent(slug)) },
     },
-    { imagem: projeto.thumbnail || projeto.imagens?.[0] }
+    // og:title = título do projeto (sem « | Evaplace» nem o título SEO), como antes
+    { titulo: projeto.titulo, imagem: projeto.thumbnail || projeto.imagens?.[0] }
   );
 }
 

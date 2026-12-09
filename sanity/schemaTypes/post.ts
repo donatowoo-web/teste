@@ -14,6 +14,13 @@ export default defineType({
     }),
 
     defineField({
+      name: "tituloSeo",
+      title: "Título SEO (opcional)",
+      type: "string",
+      description:
+        "Opcional. Se preencher, é o título que aparece no separador do browser e nos resultados da Google, no lugar do título do artigo. Se deixar vazio, usa-se o título do artigo. O site acrescenta « | Evaplace» sozinho: não o escreva aqui. A Google mostra cerca de 60 caracteres (contando o « | Evaplace»); o site não corta nada, por isso o ideal é escrever até 49. Não muda o título que se vê na página nem o texto de partilha nas redes.",
+    }),
+    defineField({
       name: "slug",
       title: "Slug",
       type: "slug",

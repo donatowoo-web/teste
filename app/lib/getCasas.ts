@@ -20,6 +20,7 @@ export const getCasas = cache(async function getCasas(): Promise<Casa[]> {
         | order(coalesce(ordem, 9999) asc, nomeProjeto asc){
         "slug": slug.current,
         nomeProjeto,
+        tituloSeo,
         thumbnail,
         tipologia,
         areaTotal,
@@ -35,6 +36,7 @@ export const getCasas = cache(async function getCasas(): Promise<Casa[]> {
       return docs.map((d) => ({
         slug: d.slug,
         nomeProjeto: d.nomeProjeto || "",
+        tituloSeo: d.tituloSeo || undefined,
         thumbnail: d.thumbnail || "",
         tipologia: d.tipologia || "",
         areaTotal: typeof d.areaTotal === "number" ? d.areaTotal : 0,

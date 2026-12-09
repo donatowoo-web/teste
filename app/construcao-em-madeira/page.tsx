@@ -6,6 +6,7 @@ import FeaturesSection from "./FeaturesSection";
 import ZonasCta from "../components/ZonasCta";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 type Post = {
   title: string;
@@ -22,7 +23,7 @@ type Post = {
 // O texto de partilha (og/twitter) já existia e mantém-se; o título não leva o «| EVAPLACE»
 // porque o nome do site vai em og:site_name.
 export const metadata = comSocial({
-  title: "Construção em Madeira para Projetos Turísticos | EVAPLACE",
+  title: tituloPagina("Construção em Madeira para Projetos Turísticos"),
   description:
     "Construção em madeira para projetos turísticos em Portugal. Soluções sólidas com materiais duráveis para alojamento local, glamping e turismo rural.",
   keywords:

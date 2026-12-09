@@ -15,7 +15,7 @@ export const getProjetos = cache(async function getProjetos(): Promise<Projeto[]
       *[_type == "projeto" && defined(slug.current) && !(_id in path("drafts.**"))]
         | order(coalesce(ordem, 9999) asc, titulo asc){
         "slug": slug.current,
-        titulo, descricao, localizacao, sistema, area, ano, finalidade,
+        titulo, tituloSeo, descricao, localizacao, sistema, area, ano, finalidade,
         thumbnail, "imagens": coalesce(imagens, [])
       }
     `);
@@ -24,6 +24,7 @@ export const getProjetos = cache(async function getProjetos(): Promise<Projeto[]
       return docs.map((d) => ({
         slug: d.slug,
         titulo: d.titulo || "",
+        tituloSeo: d.tituloSeo || undefined,
         descricao: d.descricao || "",
         localizacao: d.localizacao || "",
         sistema: d.sistema || "",
