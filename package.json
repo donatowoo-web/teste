@@ -8,7 +8,8 @@
     "build": "next build",
     "serve": "npx serve@latest out -s -l 3001",
     "lint": "eslint",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "verificar:sitemap": "node scripts/seo/verificar-sitemap.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.1.6",
