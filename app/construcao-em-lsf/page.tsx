@@ -6,14 +6,15 @@ import FAQAccordion from "./FAQAccordion";
 import ZonasCta from "../components/ZonasCta";
 import { Metadata } from "next";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = comSocial({
   title: "Construção em Aço Leve LSF | EVAPLACE",
   description: "Construção em aço leve (LSF - Light Steel Frame). Estrutura metálica galvanizada, construção rápida, eficiente e sustentável em Portugal.",
   alternates: {
     canonical: urlFinal("construcao-em-lsf"),
   },
-};
+});
 
 type Post = {
   title: string;

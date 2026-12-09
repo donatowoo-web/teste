@@ -6,6 +6,7 @@ import PageSections from "./PageSections";
 import { PAGINAS_RETIRADAS } from "../../lib/paginasRetiradas";
 import { cortarDescricao, primeiroParagrafoHtml } from "@/app/lib/descricoes";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
 export const dynamicParams = false;
 
@@ -47,11 +48,11 @@ export async function generateMetadata({
   } catch {
     description = "";
   }
-  return {
+  return comSocial({
     title: page ? `${page.title} | EVAPLACE` : "Página",
     ...(description ? { description } : {}),
     alternates: { canonical: urlFinal("paginas", decodeURIComponent(slug)) },
-  };
+  });
 }
 
 export default async function CustomPage({

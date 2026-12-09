@@ -3,12 +3,13 @@ import { client } from "@/sanity/lib/client";
 import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./inicio.module.css";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
-export const metadata = {
+export const metadata = comSocial({
   title: "Início de Projeto | EVAPLACE - Construção em Aço Leve LSF",
   description: "Início de projeto. Conheça o método e os prazos de construção da Evaplace.",
   alternates: { canonical: urlFinal("inicio-de-projeto") },
-};
+});
 
 const etapas = [
   {

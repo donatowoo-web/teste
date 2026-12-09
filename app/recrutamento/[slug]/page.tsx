@@ -6,6 +6,7 @@ import { Metadata } from "next";
 import { cortarDescricao } from "@/app/lib/descricoes";
 
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
 export async function generateMetadata({
   params,
@@ -22,13 +23,13 @@ export async function generateMetadata({
 
   if (!job) return { title: "Vaga | EVAPLACE" };
 
-  return {
+  return comSocial({
     title: `${job.title} | EVAPLACE`,
     description: cortarDescricao(job.description) || undefined,
     alternates: {
       canonical: urlFinal("recrutamento", decodeURIComponent(slug)),
     },
-  };
+  });
 }
 
 // dynamicParams desativado quando não há vagas

@@ -7,6 +7,7 @@ import styles from "../artigo.module.css";
 import MultiStepFormBlog from "../components/MultiStepFormBlog";
 import { descricaoDoArtigo } from "@/app/lib/descricoes";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
 export const dynamicParams = false;
 
@@ -74,20 +75,23 @@ export async function generateMetadata({
   // Resumo do Sanity; se vazio, 1.º parágrafo com ≥ 80 caracteres; cortado a ~155 numa palavra inteira.
   const description = descricaoDoArtigo(post);
 
-  return {
-    title: `${post.title} | EVAPLACE`,
-    alternates: { canonical: urlFinal(decodedSlug) },
-    description:
-      description || `Leia o artigo "${post.title}" no blog da EVAPLACE.`,
-    openGraph: {
-      title: post.title,
-      description:
-        description || `Leia o artigo "${post.title}" no blog da EVAPLACE.`,
-      type: "article",
-      publishedTime: post.publishedAt,
-      siteName: "EVAPLACE",
+  const descricaoFinal =
+    description || `Leia o artigo "${post.title}" no blog da EVAPLACE.`;
+
+  return comSocial(
+    {
+      title: `${post.title} | EVAPLACE`,
+      alternates: { canonical: urlFinal(decodedSlug) },
+      description: descricaoFinal,
     },
-  };
+    {
+      titulo: post.title,
+      descricao: descricaoFinal,
+      imagem: post.mainImage?.asset?.url, // imagem do artigo, a 1200 px pelo image-url do Sanity
+      tipo: "article",
+      publishedTime: post.publishedAt,
+    }
+  );
 }
 
 /**

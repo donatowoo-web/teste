@@ -2,15 +2,16 @@ import { Metadata } from "next";
 import MultiStepForm from "../components/MultiStepForm";
 import styles from "./zonas.module.css";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = comSocial({
   title: "Zonas de Atuação | EVAPLACE",
   description:
     "Onde a Evaplace constrói. Consulte os concelhos abrangidos pela construção em aço leve (LSF) e pela construção em madeira.",
   alternates: {
     canonical: urlFinal("zonas-de-atuacao"),
   },
-};
+});
 
 // Nomes de concelho em lista simples, de propósito: as expressões-alvo do tipo
 // "construção de casas em aço leve em [concelho]" pertencem às landing pages

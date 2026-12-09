@@ -9,20 +9,20 @@ import GalleryCarousel from "./components/GalleryCarousel";
 import FAQSection from "./components/FAQSection";
 import MultiStepForm from "./components/MultiStepForm";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = comSocial({
   title: "Evaplace | Construção em Aço Leve LSF e Madeira em Portugal",
   description: "Especialistas em construção em aço leve (LSF - Light Steel Frame) e madeira no Norte de Portugal. Casas com estrutura metálica galvanizada, design contemporâneo e máxima eficiência energética.",
   keywords: "construção aço leve, LSF, Light Steel Frame, casas LSF, estrutura metálica, construção em madeira, Portugal, Maia",
   alternates: {
     canonical: urlFinal(),
   },
-  openGraph: {
-    title: "Evaplace | Construção em Aço Leve LSF",
-    description: "Especialistas em construção em aço leve (LSF) e madeira em Portugal. Estrutura metálica galvanizada e design contemporâneo.",
-    images: ["/banner.webp"],
-  },
-};
+}, {
+  // texto de partilha que já existia; a imagem passa a ser um JPEG 1200×630 (ver public/og/)
+  titulo: "Evaplace | Construção em Aço Leve LSF",
+  descricao: "Especialistas em construção em aço leve (LSF) e madeira em Portugal. Estrutura metálica galvanizada e design contemporâneo.",
+});
 
 export default function Home() {
   return (

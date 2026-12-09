@@ -3,14 +3,15 @@ import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./servicos.module.css";
 import { tc } from "../lib/copy";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = comSocial({
   title: "Serviços | EVAPLACE - Construção em Aço Leve LSF",
   description: "Serviços completos de construção em aço leve (LSF), arquitetura e engenharia. Casas com estrutura metálica galvanizada, soluções chave na mão em Portugal.",
   alternates: {
     canonical: urlFinal("servicos"),
   },
-};
+});
 
 export const dynamic = "error";
 

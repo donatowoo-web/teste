@@ -2,14 +2,15 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { client } from "@/sanity/lib/client";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = comSocial({
   title: "Blog | EVAPLACE - Artigos sobre Construção em Aço Leve LSF",
   description: "Artigos e novidades sobre construção em aço leve (LSF - Light Steel Frame), estruturas metálicas, eficiência energética e tendências de construção em Portugal.",
   alternates: {
     canonical: urlFinal("blog"),
   },
-};
+});
 
 type Post = {
   title: string;

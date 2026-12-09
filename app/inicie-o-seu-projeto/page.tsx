@@ -5,13 +5,14 @@ import BgSlideshow from "./BgSlideshow";
 import FaqSection from "./FaqSection";
 import styles from "./inicie.module.css";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
-export const metadata = {
+export const metadata = comSocial({
   title: "Inicie o Seu Projeto | EVAPLACE - Construção em Aço Leve LSF",
   description:
     "Comece o seu projeto de construção em aço leve (LSF). Preencha o formulário para orçamento gratuito e inicie a sua casa com estrutura metálica.",
   alternates: { canonical: urlFinal("inicie-o-seu-projeto") },
-};
+});
 
 const SERVICOS = [
   {

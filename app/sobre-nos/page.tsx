@@ -5,14 +5,15 @@ import AboutSplitSection from "../components/AboutSplitSection";
 import AboutCardsSection from "../components/AboutCardsSection";
 import MultiStepForm from "../components/MultiStepForm";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import { comSocial } from "@/app/lib/social";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = comSocial({
   title: "Sobre Nós | EVAPLACE - Especialistas em Construção LSF",
   description: "Conheça a EVAPLACE, empresa especializada em construção em aço leve (LSF - Light Steel Frame) em Portugal. Estruturas metálicas de alta qualidade, inovação e compromisso com a excelência.",
   alternates: {
     canonical: urlFinal("sobre-nos"),
   },
-};
+});
 
 export default function SobreNosPage() {
   return (
