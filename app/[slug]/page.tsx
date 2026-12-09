@@ -6,9 +6,9 @@ import { Metadata } from "next";
 import styles from "../artigo.module.css";
 import MultiStepFormBlog from "../components/MultiStepFormBlog";
 import { descricaoDoArtigo } from "@/app/lib/descricoes";
+import { tituloPagina } from "@/app/lib/titulos";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
-import { tituloPagina } from "@/app/lib/titulos";
 
 export const dynamicParams = false;
 
