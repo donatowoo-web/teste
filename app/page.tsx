@@ -1,3 +1,7 @@
+import JsonLd from "./components/JsonLd";
+import { jsonLdNegocio } from "@/app/lib/jsonld";
+import { concelhosAtendidos } from "@/app/lib/zonas";
+import { IMAGEM_PADRAO } from "@/app/lib/social";
 import { Metadata } from "next";
 import Hero from "./components/Hero";
 import IntroSection from "./components/IntroSection";
@@ -27,6 +31,8 @@ export const metadata: Metadata = comSocial({
 export default function Home() {
   return (
     <main>
+      {/* areaServed vem da mesma lista que a página /zonas-de-atuacao/ (app/lib/zonas.ts) */}
+      <JsonLd dados={jsonLdNegocio(concelhosAtendidos(), IMAGEM_PADRAO)} />
       <Hero />
       <IntroSection />
       <ProjectsGrid />
