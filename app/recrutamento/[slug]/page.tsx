@@ -7,6 +7,7 @@ import { cortarDescricao } from "@/app/lib/descricoes";
 
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 export async function generateMetadata({
   params,
@@ -21,10 +22,10 @@ export async function generateMetadata({
     { slug: decodedSlug }
   );
 
-  if (!job) return { title: "Vaga | EVAPLACE" };
+  if (!job) return { title: tituloPagina("Vaga") };
 
   return comSocial({
-    title: `${job.title} | EVAPLACE`,
+    title: tituloPagina(job.title),
     description: cortarDescricao(job.description) || undefined,
     alternates: {
       canonical: urlFinal("recrutamento", decodeURIComponent(slug)),

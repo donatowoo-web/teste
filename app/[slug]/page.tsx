@@ -9,6 +9,7 @@ import { imagemOg } from "@/app/lib/social";
 import styles from "../artigo.module.css";
 import MultiStepFormBlog from "../components/MultiStepFormBlog";
 import { descricaoDoArtigo } from "@/app/lib/descricoes";
+import { tituloPagina } from "@/app/lib/titulos";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
 import { altDaImagem } from "@/app/lib/altImagens";
@@ -29,6 +30,7 @@ export async function generateStaticParams() {
 
 type Post = {
   title: string;
+  tituloSeo?: string;
   excerpt?: string;
   publishedAt?: string;
   _updatedAt?: string;
@@ -43,6 +45,7 @@ const postQuery = `
   !(_id in path("drafts.**"))
 ][0]{
   title,
+  tituloSeo,
   excerpt,
   publishedAt,
   _updatedAt,
@@ -79,7 +82,7 @@ export async function generateMetadata({
   });
 
   if (!post) {
-    return { title: "Artigo não encontrado | EVAPLACE" };
+    return { title: tituloPagina("Artigo não encontrado") };
   }
 
   // Resumo do Sanity; se vazio, 1.º parágrafo com ≥ 80 caracteres; cortado a ~155 numa palavra inteira.
@@ -90,7 +93,7 @@ export async function generateMetadata({
 
   return comSocial(
     {
-      title: `${post.title} | EVAPLACE`,
+      title: tituloPagina(post.title, post.tituloSeo),
       alternates: { canonical: urlFinal(decodedSlug) },
       description: descricaoFinal,
     },

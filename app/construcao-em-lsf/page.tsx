@@ -7,9 +7,10 @@ import ZonasCta from "../components/ZonasCta";
 import { Metadata } from "next";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 export const metadata: Metadata = comSocial({
-  title: "Construção em Aço Leve LSF | EVAPLACE",
+  title: tituloPagina("Construção em Aço Leve LSF"),
   description: "Construção em aço leve (LSF - Light Steel Frame). Estrutura metálica galvanizada, construção rápida, eficiente e sustentável em Portugal.",
   alternates: {
     canonical: urlFinal("construcao-em-lsf"),

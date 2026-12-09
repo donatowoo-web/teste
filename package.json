@@ -14,6 +14,7 @@
     "verificar:jsonld": "node scripts/seo/verificar-jsonld.mjs",
     "validar:schemaorg": "node scripts/seo/validar-schemaorg.mjs",
     "relatorio:descriptions": "node scripts/seo/relatorio-descriptions.mjs",
+    "relatorio:titulos": "node scripts/seo/relatorio-titulos.mjs",
     "verificar:canonicas": "node scripts/seo/verificar-canonicas.mjs",
     "verificar:alt": "node scripts/seo/contar-alt.mjs",
     "verificar:h1": "node scripts/seo/verificar-h1.mjs"

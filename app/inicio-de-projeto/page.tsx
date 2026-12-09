@@ -4,12 +4,13 @@ import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./inicio.module.css";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 export const metadata = comSocial({
-  title: "Início de Projeto | EVAPLACE - Construção em Aço Leve LSF",
+  title: tituloPagina("Início de Projeto - Construção em Aço Leve LSF"),
   description: "Início de projeto. Conheça o método e os prazos de construção da Evaplace.",
   alternates: { canonical: urlFinal("inicio-de-projeto") },
-});
+}, { titulo: "Início de Projeto" });
 
 const etapas = [
   {

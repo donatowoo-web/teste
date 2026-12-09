@@ -4,9 +4,10 @@ import styles from "./zonas.module.css";
 import { ZONAS_LSF as LSF, ZONAS_MADEIRA as MADEIRA, type GrupoZona } from "@/app/lib/zonas";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 
 export const metadata: Metadata = comSocial({
-  title: "Zonas de Atuação | EVAPLACE",
+  title: tituloPagina("Zonas de Atuação"),
   description:
     "Onde a Evaplace constrói. Consulte os concelhos abrangidos pela construção em aço leve (LSF) e pela construção em madeira.",
   alternates: {

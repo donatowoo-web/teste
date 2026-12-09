@@ -2,6 +2,8 @@
 
 export type Casa = {
   slug: string;
+  /** Título SEO opcional (campo `tituloSeo` do Sanity): substitui o nome só no <title>. */
+  tituloSeo?: string;
 
   // LISTAGEM
   nomeProjeto: string;

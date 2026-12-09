@@ -1,6 +1,8 @@
 export type Projeto = {
   slug: string;
   titulo: string;
+  /** Título SEO opcional (campo `tituloSeo` do Sanity): substitui o título só no <title>. */
+  tituloSeo?: string;
   descricao: string;
   localizacao: string;
   sistema: string;

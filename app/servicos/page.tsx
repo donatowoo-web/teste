@@ -3,16 +3,17 @@ import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./servicos.module.css";
 import { tc } from "../lib/copy";
 import { comSocial } from "@/app/lib/social";
+import { tituloPagina } from "@/app/lib/titulos";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import H1Oculto from "../components/H1Oculto";
 
 export const metadata: Metadata = comSocial({
-  title: "Serviços | EVAPLACE - Construção em Aço Leve LSF",
+  title: tituloPagina("Serviços - Construção em Aço Leve LSF"),
   description: "Serviços completos de construção em aço leve (LSF), arquitetura e engenharia. Casas com estrutura metálica galvanizada, soluções chave na mão em Portugal.",
   alternates: {
     canonical: urlFinal("servicos"),
   },
-});
+}, { titulo: "Serviços" });
 
 export const dynamic = "error";
 
