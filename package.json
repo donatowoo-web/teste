@@ -9,7 +9,8 @@
     "serve": "npx serve@latest out -s -l 3001",
     "lint": "eslint",
     "test": "node --test tests/*.test.ts",
-    "verificar:sitemap": "node scripts/seo/verificar-sitemap.mjs"
+    "verificar:sitemap": "node scripts/seo/verificar-sitemap.mjs",
+    "verificar:canonicas": "node scripts/seo/verificar-canonicas.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.1.6",

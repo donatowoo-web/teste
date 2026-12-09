@@ -1,15 +1,14 @@
 import { Metadata } from "next";
 import MultiStepForm from "../components/MultiStepForm";
 import styles from "./zonas.module.css";
-
-const BASE_URL = "https://www.evaplace.pt";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const metadata: Metadata = {
   title: "Zonas de Atuação | EVAPLACE",
   description:
     "Onde a Evaplace constrói. Consulte os concelhos abrangidos pela construção em aço leve (LSF) e pela construção em madeira.",
   alternates: {
-    canonical: `${BASE_URL}/zonas-de-atuacao/`,
+    canonical: urlFinal("zonas-de-atuacao"),
   },
 };
 

@@ -4,8 +4,7 @@ import { client } from "@/sanity/lib/client";
 import styles from "./construcao-madeira.module.css";
 import FeaturesSection from "./FeaturesSection";
 import ZonasCta from "../components/ZonasCta";
-
-const BASE_URL = "https://www.evaplace.pt";
+import { urlFinal } from "@/app/lib/urlsSitemap";
 
 type Post = {
   title: string;
@@ -39,7 +38,7 @@ export const metadata = {
     images: ["/madeira/hero-madeira.jpg"],
   },
   alternates: {
-    canonical: `${BASE_URL}/construcao-em-madeira`,
+    canonical: urlFinal("construcao-em-madeira"),
   },
 };
 
