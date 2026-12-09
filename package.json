@@ -13,8 +13,8 @@
     "verificar:og": "node scripts/seo/verificar-open-graph.mjs",
     "relatorio:descriptions": "node scripts/seo/relatorio-descriptions.mjs",
     "verificar:canonicas": "node scripts/seo/verificar-canonicas.mjs",
-    "verificar:h1": "node scripts/seo/verificar-h1.mjs",
-    "verificar:alt": "node scripts/seo/contar-alt.mjs"
+    "verificar:alt": "node scripts/seo/contar-alt.mjs",
+    "verificar:h1": "node scripts/seo/verificar-h1.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.1.6",
