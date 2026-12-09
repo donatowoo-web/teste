@@ -5,6 +5,7 @@ import BgSlideshow from "./BgSlideshow";
 import FaqSection from "./FaqSection";
 import styles from "./inicie.module.css";
 import { urlFinal } from "@/app/lib/urlsSitemap";
+import H1Oculto from "../components/H1Oculto";
 
 export const metadata = {
   title: "Inicie o Seu Projeto | EVAPLACE - Construção em Aço Leve LSF",
@@ -105,6 +106,7 @@ export default async function InicieSeuProjetoPage() {
 
   return (
     <main className={styles.page}>
+      <H1Oculto>Inicie o seu projeto</H1Oculto>
       {/* Hero com slideshow + formulário centrado */}
       <section className={styles.heroSlideshow}>
         <BgSlideshow />

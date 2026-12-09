@@ -142,6 +142,17 @@
   margin: 0 0 12px;
 }
 
+/* O título do cartão deixou de ser <h1> (agora é <div>): repete o tipo de letra e a
+   renderização que o CSS global dá aos h1, para o aspeto não mudar. */
+.titleCartao {
+  font-family: var(--font-title) !important;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(140px, 1fr));

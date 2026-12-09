@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import styles from "./contactos.module.css";
 import MultiStepForm from "../components/MultiStepForm";
 import { tc } from "../lib/copy";
+import H1Oculto from "../components/H1Oculto";
 
 const telHref = (n: string) => `tel:+351${n.replace(/\D/g, "")}`;
 
@@ -44,6 +45,7 @@ export default function ContactosPage() {
 
   return (
     <>
+      <H1Oculto>Contactos</H1Oculto>
       {/* HERO (COM IMAGEM) */}
       <section className={styles.hero}>
         <div className={styles.overlay} />

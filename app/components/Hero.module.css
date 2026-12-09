@@ -83,6 +83,12 @@
   text-align: center;
   text-transform: uppercase;
 
+  /* Agora é um <h1>: repõe o tipo de letra e a renderização que tinha como <p>
+     (o CSS global dá aos h1 o tipo de letra do título, com !important). */
+  font-family: var(--font-sans) !important;
+  text-rendering: auto;
+  -webkit-font-smoothing: auto;
+
   font-size: 0.75rem;
   font-weight: 300;
   letter-spacing: 0.35em;
@@ -106,6 +112,10 @@
 
 .title {
   margin-top: 1.5rem;
+  /* Agora é um <p>: mantém a margem de baixo e a renderização que tinha como <h1>. */
+  margin-bottom: 0.67em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   text-align: center;
 
   font-family: var(--font-title, serif);
