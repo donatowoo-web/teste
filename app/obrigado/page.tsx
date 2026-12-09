@@ -2,12 +2,12 @@ import Image from "next/image";
 import { client } from "@/sanity/lib/client";
 import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./obrigado.module.css";
-import { urlFinal } from "@/app/lib/urlsSitemap";
 
 export const metadata = {
   title: "Obrigado | EVAPLACE - Construção em Aço Leve LSF",
   description: "Obrigado pelo seu contacto. A nossa equipa de especialistas em construção LSF entrará em contacto brevemente.",
-  alternates: { canonical: urlFinal("obrigado") },
+  // Página de agradecimento depois de um contacto: não deve aparecer na Google.
+  robots: { index: false, follow: true },
 };
 
 const etapas = [
