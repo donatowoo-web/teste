@@ -125,15 +125,14 @@ export default async function ConstrucaoLSFPage() {
         <div className={styles.imageSectionOverlay} />
         <div className={styles.imageSectionContent}>
           <h2 className={styles.imageSectionTitle}>
-            Uma solução moderna para
+            Mais rapidez em obra,
             <br />
-            construir com precisão e eficiência
+            mais controlo em cada fase
           </h2>
           <p className={styles.imageSectionText}>
-            A construção em LSF (Light Steel Frame) é um sistema técnico e preciso que utiliza perfis
-            de aço galvanizado para montar a estrutura da casa com rapidez, menos desperdício e
-            maior controlo. Não se trata apenas de construir mais depressa mas sim trata-se de
-            construir com mais previsibilidade, qualidade e segurança desde o início.
+            A estrutura em aço leve chega cortada à medida e é montada em poucas semanas, com menos
+            desperdício e sem surpresas no orçamento. Do projeto à entrega, sabe sempre em que fase
+            está a sua casa.
           </p>
         </div>
       </section>
