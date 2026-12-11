@@ -320,6 +320,55 @@
   min-height: 80px;
 }
 
+/* TÍTULO SEO */
+.seoMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #888;
+}
+
+.seoContador {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #2e7d32;
+  white-space: nowrap;
+}
+
+.seoContadorExcesso {
+  color: #d32f2f;
+}
+
+.seoAviso {
+  line-height: 1.4;
+}
+
+.seoPreview {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.seoPreviewLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+}
+
+.seoPreviewTitulo {
+  font-size: 15px;
+  color: #1a0dab;
+  overflow-wrap: anywhere;
+}
+
 /* IMAGE UPLOAD */
 .imageUpload {
   border: 2px dashed #ccc;
