@@ -8,6 +8,7 @@ import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
 import { tituloPagina } from "@/app/lib/titulos";
 
+import { SLUGS_POSTS_RETIRADOS } from "@/app/lib/postsRetirados";
 type Post = {
   title: string;
   slug: { current: string };
@@ -46,7 +47,7 @@ const FEATURES = [
 
 export default async function ConstrucaoMadeiraPage() {
   const posts = await client.fetch<Post[]>(`
-    *[_type == "post"] | order(publishedAt desc)[0...3] {
+    *[_type == "post" && !(slug.current in $retirados)] | order(publishedAt desc)[0...3] {
       title,
       slug,
       mainImage {
@@ -55,7 +56,7 @@ export default async function ConstrucaoMadeiraPage() {
       },
       publishedAt
     }
-  `);
+  `, { retirados: SLUGS_POSTS_RETIRADOS });
 
   return (
     <main>

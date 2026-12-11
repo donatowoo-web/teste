@@ -25,8 +25,15 @@
   # ================================
 
   # --- Artigos: slug corrigido ---
-  RewriteRule ^iva-de-6-na-construcao-de-casas-ate-648-mil-euros-o-que-muda-e-por-que/?$ https://www.evaplace.pt/iva-de-6-na-construcao-de-casas-ate-648-mil-euros-o-que-muda-e-porque/ [R=301,L]
+  # O endereço antigo «…-por-que» salta DIRETO para o artigo que ficou (um só 301), porque
+  # o artigo «…-porque» foi juntado em /o-que-e-realmente-o-iva-a-6-na-construcao/ (dez/2026).
+  RewriteRule ^iva-de-6-na-construcao-de-casas-ate-648-mil-euros-o-que-muda-e-por-que/?$ https://www.evaplace.pt/o-que-e-realmente-o-iva-a-6-na-construcao/ [R=301,L]
   RewriteRule ^o-que-cabe-em-50m-comparacao-entre-casas-compactas-com-apartamentos-convencionais/?$ https://www.evaplace.pt/o-que-cabe-em-50m-comparacao-entre-casas-compactas-e-apartamentos-convencionais/ [R=301,L]
+
+  # --- Artigos juntados noutro (dez/2026, escolhidos pelos cliques do Search Console) ---
+  # Cada um destes slugs está também em app/lib/postsRetirados.ts (deixa de ser gerado e sai do sitemap).
+  RewriteRule ^lsf-aco-leve-vs-casas-de-madeira-guia-completo-2026-o-que-realmente-influencia-a-sua-decisao-e-o/?$ https://www.evaplace.pt/guia-casas-madeira-lsf/ [R=301,L]
+  RewriteRule ^iva-de-6-na-construcao-de-casas-ate-648-mil-euros-o-que-muda-e-porque/?$ https://www.evaplace.pt/o-que-e-realmente-o-iva-a-6-na-construcao/ [R=301,L]
 
   # --- Páginas institucionais e de serviço ---
   # NE (noescape): o destino tem acentos já percent-encoded (construção, aço).

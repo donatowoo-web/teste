@@ -8,6 +8,7 @@ import { comSocial } from "@/app/lib/social";
 import { tituloPagina } from "@/app/lib/titulos";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import H1Oculto from "../components/H1Oculto";
+import { SLUGS_POSTS_RETIRADOS } from "@/app/lib/postsRetirados";
 
 export const metadata = comSocial({
   title: tituloPagina("Inicie o Seu Projeto - Construção em Aço Leve LSF"),
@@ -84,7 +85,7 @@ async function getBlogPosts(): Promise<Post[]> {
   try {
     const { client } = await import("../../sanity/lib/client");
     const posts = await client.fetch<Post[]>(
-      `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc)[0...4] {
+      `*[_type == "post" && !(slug.current in $retirados) && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc)[0...4] {
         _id,
         title,
         slug,
@@ -95,7 +96,8 @@ async function getBlogPosts(): Promise<Post[]> {
           },
           alt
         }
-      }`
+      }`,
+      { retirados: SLUGS_POSTS_RETIRADOS }
     );
     return posts;
   } catch {
