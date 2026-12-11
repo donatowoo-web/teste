@@ -9,6 +9,7 @@ import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
 import { tituloPagina } from "@/app/lib/titulos";
 
+import { SLUGS_POSTS_RETIRADOS } from "@/app/lib/postsRetirados";
 export const metadata: Metadata = comSocial({
   title: tituloPagina("Construção em Aço Leve LSF"),
   description: "Construção em aço leve (LSF - Light Steel Frame). Estrutura metálica galvanizada, construção rápida, eficiente e sustentável em Portugal.",
@@ -39,7 +40,7 @@ const FEATURES = [
 export default async function ConstrucaoLSFPage() {
   // Buscar artigos relacionados com LSF
   const posts = await client.fetch<Post[]>(`
-    *[_type == "post"] | order(publishedAt desc)[0...3] {
+    *[_type == "post" && !(slug.current in $retirados)] | order(publishedAt desc)[0...3] {
       title,
       slug,
       mainImage {
@@ -48,7 +49,7 @@ export default async function ConstrucaoLSFPage() {
       },
       publishedAt
     }
-  `);
+  `, { retirados: SLUGS_POSTS_RETIRADOS });
 
   return (
     <main>

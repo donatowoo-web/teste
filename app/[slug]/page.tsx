@@ -13,6 +13,7 @@ import { tituloPagina } from "@/app/lib/titulos";
 import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
 import { altDaImagem } from "@/app/lib/altImagens";
+import { SLUGS_POSTS_RETIRADOS } from "@/app/lib/postsRetirados";
 
 export const dynamicParams = false;
 
@@ -21,9 +22,10 @@ export async function generateStaticParams() {
     *[
       _type == "post" &&
       defined(slug.current) &&
+      !(slug.current in $retirados) &&
       !(_id in path("drafts.**"))
     ].slug.current
-  `);
+  `, { retirados: SLUGS_POSTS_RETIRADOS });
 
   return slugs.map((slug) => ({ slug }));
 }

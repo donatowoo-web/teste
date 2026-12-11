@@ -4,6 +4,7 @@ import FadeInOnScroll from "../components/FadeInOnScroll";
 import styles from "./obrigado.module.css";
 import { tituloPagina } from "@/app/lib/titulos";
 
+import { SLUGS_POSTS_RETIRADOS } from "@/app/lib/postsRetirados";
 export const metadata = {
   title: tituloPagina("Obrigado - Construção em Aço Leve LSF"),
   description: "Obrigado pelo seu contacto. A nossa equipa de especialistas em construção LSF entrará em contacto brevemente.",
@@ -56,6 +57,7 @@ export default async function ObrigadoPage() {
   const posts = await client.fetch<Post[]>(`
     *[
       _type == "post" &&
+      !(slug.current in $retirados) &&
       defined(slug.current) &&
       !(_id in path("drafts.**"))
     ] | order(publishedAt desc)[0...4]{
@@ -70,7 +72,7 @@ export default async function ObrigadoPage() {
         alt
       }
     }
-  `);
+  `, { retirados: SLUGS_POSTS_RETIRADOS });
 
   return (
     <main className={styles.wrapper}>

@@ -5,6 +5,7 @@ import { client } from "@/sanity/lib/client";
 import { getCasas } from "./lib/getCasas";
 import { getProjetos } from "./lib/getProjetos";
 import { PAGINAS_RETIRADAS } from "./lib/paginasRetiradas";
+import { SLUGS_POSTS_RETIRADOS } from "./lib/postsRetirados";
 import { dataSanity, maisRecente, urlFinal } from "./lib/urlsSitemap";
 
 type Doc = { slug: string; updatedAt?: string };
@@ -37,11 +38,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Artigos do blog (na raiz): mesma query do generateStaticParams de app/[slug]
   const posts = await client.fetch<Doc[]>(`
-    *[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] {
+    *[_type == "post" && defined(slug.current) && !(slug.current in $retirados) && !(_id in path("drafts.**"))] {
       "slug": slug.current,
       "updatedAt": _updatedAt
     }
-  `);
+  `, { retirados: SLUGS_POSTS_RETIRADOS });
 
   // Vagas de recrutamento: mesma query do generateStaticParams de app/recrutamento/[slug]
   const jobs = await client.fetch<Doc[]>(`

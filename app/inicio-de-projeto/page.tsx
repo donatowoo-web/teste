@@ -6,6 +6,7 @@ import { urlFinal } from "@/app/lib/urlsSitemap";
 import { comSocial } from "@/app/lib/social";
 import { tituloPagina } from "@/app/lib/titulos";
 
+import { SLUGS_POSTS_RETIRADOS } from "@/app/lib/postsRetirados";
 export const metadata = comSocial({
   title: tituloPagina("Início de Projeto - Construção em Aço Leve LSF"),
   description: "Início de projeto. Conheça o método e os prazos de construção da Evaplace.",
@@ -57,6 +58,7 @@ export default async function InicioDeProjetoPage() {
   const posts = await client.fetch<Post[]>(`
     *[
       _type == "post" &&
+      !(slug.current in $retirados) &&
       defined(slug.current) &&
       !(_id in path("drafts.**"))
     ] | order(publishedAt desc)[0...4]{
@@ -71,7 +73,7 @@ export default async function InicioDeProjetoPage() {
         alt
       }
     }
-  `);
+  `, { retirados: SLUGS_POSTS_RETIRADOS });
 
   return (
     <main className={styles.wrapper}>
