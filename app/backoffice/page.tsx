@@ -5,6 +5,8 @@ import styles from "./backoffice.module.css";
 import RichTextEditor from "./components/RichTextEditor";
 import { CF, COPY_PAGES } from "../data/copyFields";
 import { portableTextToHtml, htmlToPortableText, rand, insertFormCard, formCardHtml } from "./portableTextHtml";
+import TituloSeoField from "./components/TituloSeoField";
+import { limparTituloSeo, patchTituloSeo } from "./tituloSeo";
 
 // ─── Sanity Config ───
 const PROJECT_ID = "onxd36ek";
@@ -26,6 +28,7 @@ type SanityImage = {
 type Post = {
   _id: string;
   title: string;
+  tituloSeo?: string;
   slug: { current: string };
   excerpt?: string;
   publishedAt?: string;
@@ -952,6 +955,7 @@ export default function BackofficePage() {
 
   // Editor state
   const [title, setTitle] = useState("");
+  const [tituloSeo, setTituloSeo] = useState("");
   const [slug, setSlug] = useState("");
   const [excerpt, setExcerpt] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -978,6 +982,7 @@ export default function BackofficePage() {
   const [casas, setCasas] = useState<any[]>([]);
   const [editingCasa, setEditingCasa] = useState<any | null>(null);
   const [casaNome, setCasaNome] = useState("");
+  const [casaTituloSeo, setCasaTituloSeo] = useState("");
   const [casaSlug, setCasaSlug] = useState("");
   const [casaTipologia, setCasaTipologia] = useState("");
   const [casaArea, setCasaArea] = useState("");
@@ -994,6 +999,7 @@ export default function BackofficePage() {
   const [projetos, setProjetos] = useState<any[]>([]);
   const [editingProjeto, setEditingProjeto] = useState<any | null>(null);
   const [projTitulo, setProjTitulo] = useState("");
+  const [projTituloSeo, setProjTituloSeo] = useState("");
   const [projSlug, setProjSlug] = useState("");
   const [projDescricao, setProjDescricao] = useState("");
   const [projLocalizacao, setProjLocalizacao] = useState("");
@@ -1040,7 +1046,7 @@ export default function BackofficePage() {
     try {
       const data = await sanityFetch(`
         *[_type == "post" && !(_id in path("drafts.**"))] | order(publishedAt desc) {
-          _id, title, slug, excerpt, publishedAt,
+          _id, title, tituloSeo, slug, excerpt, publishedAt,
           mainImage { "ref": asset._ref, "url": asset->url },
           "content": coalesce(content, body)[]{ ..., _type == "image" => { ..., "asset": { "_ref": asset._ref, "url": asset->url } } }
         }
@@ -1059,7 +1065,7 @@ export default function BackofficePage() {
       const data = await sanityFetch(`
         *[_type == "casa" && !(_id in path("drafts.**"))]
           | order(coalesce(ordem, 9999) asc, nomeProjeto asc){
-          _id, nomeProjeto, "slug": slug.current, tipologia, areaTotal, wc,
+          _id, nomeProjeto, tituloSeo, "slug": slug.current, tipologia, areaTotal, wc,
           descricao, thumbnail, "galeria": coalesce(galeria, []), planta, ordem
         }
       `);
@@ -1073,6 +1079,7 @@ export default function BackofficePage() {
   function openNewCasa() {
     setEditingCasa(null);
     setCasaNome("");
+    setCasaTituloSeo("");
     setCasaSlug("");
     setCasaTipologia("");
     setCasaArea("");
@@ -1087,6 +1094,7 @@ export default function BackofficePage() {
   function openEditCasa(c: any) {
     setEditingCasa(c);
     setCasaNome(c.nomeProjeto || "");
+    setCasaTituloSeo(c.tituloSeo || "");
     setCasaSlug(c.slug || "");
     setCasaTipologia(c.tipologia || "");
     setCasaArea(c.areaTotal != null ? String(c.areaTotal) : "");
@@ -1136,10 +1144,12 @@ export default function BackofficePage() {
         planta: casaPlanta.trim(),
       };
       if (editingCasa?._id) {
-        await sanityMutate([{ patch: { id: editingCasa._id, set: fields } }]);
+        // Título SEO vazio → apaga o campo (unset), nunca grava string vazia
+        const seo = patchTituloSeo(casaTituloSeo);
+        await sanityMutate([{ patch: { id: editingCasa._id, set: { ...fields, ...seo.set }, ...(seo.unset ? { unset: seo.unset } : {}) } }]);
       } else {
         // _id estável por slug; "create" falha (em vez de sobrepor) se o slug já existir
-        await sanityMutate([{ create: { _id: `casa-${slugVal}`, ...fields, ordem: 999 } }]);
+        await sanityMutate([{ create: { _id: `casa-${slugVal}`, ...fields, ...patchTituloSeo(casaTituloSeo).set, ordem: 999 } }]);
       }
       showStatus("Modelo guardado! Carrega em Publicar para o pôr no site.");
       setView("casas");
@@ -1172,7 +1182,7 @@ export default function BackofficePage() {
       const data = await sanityFetch(`
         *[_type == "projeto" && !(_id in path("drafts.**"))]
           | order(coalesce(ordem, 9999) asc, titulo asc){
-          _id, titulo, "slug": slug.current, descricao, localizacao, sistema,
+          _id, titulo, tituloSeo, "slug": slug.current, descricao, localizacao, sistema,
           area, ano, finalidade, thumbnail, "imagens": coalesce(imagens, []), ordem
         }
       `);
@@ -1185,7 +1195,7 @@ export default function BackofficePage() {
 
   function openNewProjeto() {
     setEditingProjeto(null);
-    setProjTitulo(""); setProjSlug(""); setProjDescricao(""); setProjLocalizacao("");
+    setProjTitulo(""); setProjTituloSeo(""); setProjSlug(""); setProjDescricao(""); setProjLocalizacao("");
     setProjSistema(""); setProjArea(""); setProjAno(""); setProjFinalidade("");
     setProjThumbnail(""); setProjImagens([]);
     setView("projeto-editor");
@@ -1194,6 +1204,7 @@ export default function BackofficePage() {
   function openEditProjeto(p: any) {
     setEditingProjeto(p);
     setProjTitulo(p.titulo || "");
+    setProjTituloSeo(p.tituloSeo || "");
     setProjSlug(p.slug || "");
     setProjDescricao(p.descricao || "");
     setProjLocalizacao(p.localizacao || "");
@@ -1232,9 +1243,11 @@ export default function BackofficePage() {
         imagens: projImagens.filter(Boolean),
       };
       if (editingProjeto?._id) {
-        await sanityMutate([{ patch: { id: editingProjeto._id, set: fields } }]);
+        // Título SEO vazio → apaga o campo (unset), nunca grava string vazia
+        const seo = patchTituloSeo(projTituloSeo);
+        await sanityMutate([{ patch: { id: editingProjeto._id, set: { ...fields, ...seo.set }, ...(seo.unset ? { unset: seo.unset } : {}) } }]);
       } else {
-        await sanityMutate([{ create: { _id: `projeto-${slugVal}`, ...fields, ordem: 999 } }]);
+        await sanityMutate([{ create: { _id: `projeto-${slugVal}`, ...fields, ...patchTituloSeo(projTituloSeo).set, ordem: 999 } }]);
       }
       showStatus("Projeto guardado! Carrega em Publicar para o pôr no site.");
       setView("projetos");
@@ -1398,6 +1411,7 @@ export default function BackofficePage() {
   function openEditPost(post: Post) {
     setEditingPost(post);
     setTitle(post.title);
+    setTituloSeo(post.tituloSeo || "");
     setSlug(post.slug.current);
     setExcerpt(post.excerpt || "");
     setImageFile(null);
@@ -1452,6 +1466,7 @@ export default function BackofficePage() {
       const doc: any = {
         _type: "post",
         title: title.trim(),
+        tituloSeo: limparTituloSeo(tituloSeo),
         slug: { _type: "slug", current: finalSlug },
         excerpt: excerpt.trim() || undefined,
         publishedAt: editingPost
@@ -1473,7 +1488,8 @@ export default function BackofficePage() {
             patch: {
               id: editingPost._id,
               set: doc,
-              unset: ["body"],
+              // «body» é o campo antigo; Título SEO vazio → apaga o campo (nunca string vazia)
+              unset: ["body", ...(doc.tituloSeo ? [] : ["tituloSeo"])],
             },
           },
         ]);
@@ -1689,6 +1705,8 @@ export default function BackofficePage() {
               placeholder="Titulo do artigo"
             />
           </div>
+
+          <TituloSeoField id="titulo-seo-post" value={tituloSeo} onChange={setTituloSeo} tituloNormal={title} />
 
           <div className={styles.field}>
             <label>Slug (URL)</label>
@@ -2235,6 +2253,8 @@ export default function BackofficePage() {
             />
           </div>
 
+          <TituloSeoField id="titulo-seo-casa" value={casaTituloSeo} onChange={setCasaTituloSeo} tituloNormal={casaNome} />
+
           <div className={styles.field}>
             <label>Slug (link da página)</label>
             <input
@@ -2492,6 +2512,8 @@ export default function BackofficePage() {
               placeholder="Ex: Casa Caminha"
             />
           </div>
+
+          <TituloSeoField id="titulo-seo-projeto" value={projTituloSeo} onChange={setProjTituloSeo} tituloNormal={projTitulo} />
 
           <div className={styles.field}>
             <label>Slug (link da página)</label>
