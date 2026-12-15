@@ -3,8 +3,13 @@
 // que acorda o robô do GitHub (workflow "Deploy to Server").
 // O token do GitHub vive FORA da pasta publica, em /www/.github_token
 // (nunca no codigo nem no browser).
+//
+// Quem pode publicar: so quem tem sessao do backoffice (cookie assinado criado pelo login em
+// backoffice.php) e envia o cabecalho anti-CSRF  X-Backoffice: 1.  Sem sessao -> 401.
+// (Antes havia aqui um segredo fixo, visivel no repositorio publico e no JavaScript.)
 
-$SECRET   = 'eva-deploy-2026-secret-key';
+require __DIR__ . '/_backoffice_session.php';
+
 $GH_REPO  = 'donatowoo-web/teste';
 $WORKFLOW = 'deploy.yml';
 $BRANCH   = 'master';
@@ -29,17 +34,11 @@ function read_github_token() {
 
 header('Content-Type: application/json');
 
+bo_require_session();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['error' => 'Method not allowed']);
-    exit;
-}
-
-$headers = array_change_key_case(getallheaders(), CASE_LOWER);
-$auth = isset($headers['x-deploy-secret']) ? $headers['x-deploy-secret'] : '';
-if ($auth !== $SECRET) {
-    http_response_code(403);
-    echo json_encode(['error' => 'Unauthorized']);
     exit;
 }
 

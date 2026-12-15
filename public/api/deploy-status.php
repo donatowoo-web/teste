@@ -2,6 +2,9 @@
 // Estado da publicacao: o backoffice consulta este ficheiro a cada 5s
 // para mostrar "Na fila / A construir / Publicado".
 // Le o estado real do workflow no GitHub (token server-side).
+// So com sessao do backoffice (cookie + cabecalho X-Backoffice: 1); sem sessao -> 401.
+
+require __DIR__ . '/_backoffice_session.php';
 
 $GH_REPO  = 'donatowoo-web/teste';
 $WORKFLOW = 'deploy.yml';
@@ -25,6 +28,8 @@ function read_github_token() {
 
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
+
+bo_require_session();
 
 $token = read_github_token();
 if (!$token) {

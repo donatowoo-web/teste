@@ -25,50 +25,14 @@
 const BO_PROJECT_ID   = 'onxd36ek';
 const BO_DATASET      = 'production';
 const BO_API_VERSION  = '2024-01-01';
-const BO_COOKIE       = 'bo_session';
-const BO_SESSION_TTL  = 43200;   // 12 horas
 const BO_MAX_FAILS    = 5;       // tentativas falhadas de login ...
 const BO_FAIL_WINDOW  = 900;     // ... em 15 minutos, por IP
 const BO_MAX_UPLOAD   = 52428800; // 50 MB
 
-// ---------- Segredos ----------
+// Segredos, resposta JSON e sessao assinada: partilhados com trigger-deploy.php e deploy-status.php.
+require __DIR__ . '/_backoffice_session.php';
 
-function bo_secret($envName, $fileName) {
-    $v = getenv($envName);
-    if ($v !== false && trim($v) !== '') return trim($v);
-    $candidates = array(
-        dirname(__DIR__, 2) . '/' . $fileName, // um nivel acima da pasta publica
-        dirname(__DIR__) . '/' . $fileName,    // raiz do site (bloqueado no .htaccess)
-        '/www/' . $fileName,
-        getenv('HOME') ? getenv('HOME') . '/' . $fileName : null,
-    );
-    foreach ($candidates as $c) {
-        if ($c && is_readable($c)) {
-            $t = trim((string) file_get_contents($c));
-            if ($t !== '') return $t;
-        }
-    }
-    return '';
-}
-
-function bo_session_key() {
-    $explicit = bo_secret('BACKOFFICE_SESSION_SECRET', '.backoffice_session_secret');
-    if ($explicit !== '') return hash('sha256', 'bo-session|' . $explicit, true);
-    $pw  = bo_secret('BACKOFFICE_PASSWORD', '.backoffice_password');
-    $tok = bo_secret('SANITY_WRITE_TOKEN', '.sanity_write_token');
-    if ($pw === '' || $tok === '') return '';
-    return hash('sha256', 'bo-session|' . $pw . '|' . $tok, true);
-}
-
-// ---------- Respostas ----------
-
-function bo_json($status, $data) {
-    http_response_code($status);
-    header('Content-Type: application/json; charset=utf-8');
-    header('Cache-Control: no-store');
-    echo json_encode($data);
-    exit;
-}
+// ---------- Cookie ----------
 
 function bo_is_local() {
     $h = isset($_SERVER['HTTP_HOST']) ? strtolower($_SERVER['HTTP_HOST']) : '';
@@ -85,29 +49,6 @@ function bo_set_cookie($value, $expires) {
        . '; Path=/api/; HttpOnly; SameSite=Strict';
     if (!bo_is_local()) $h .= '; Secure'; // so nao e Secure em localhost (testes)
     header('Set-Cookie: ' . $h, false);
-}
-
-// ---------- Sessao assinada ----------
-
-function bo_make_session() {
-    $key = bo_session_key();
-    if ($key === '') return '';
-    $exp = time() + BO_SESSION_TTL;
-    $nonce = bin2hex(random_bytes(8));
-    $payload = $exp . '.' . $nonce;
-    return $payload . '.' . hash_hmac('sha256', $payload, $key);
-}
-
-function bo_has_session() {
-    if (empty($_COOKIE[BO_COOKIE])) return false;
-    $key = bo_session_key();
-    if ($key === '') return false;
-    $parts = explode('.', (string) $_COOKIE[BO_COOKIE]);
-    if (count($parts) !== 3) return false;
-    list($exp, $nonce, $sig) = $parts;
-    if (!ctype_digit($exp) || (int) $exp < time()) return false;
-    $expected = hash_hmac('sha256', $exp . '.' . $nonce, $key);
-    return hash_equals($expected, $sig);
 }
 
 // ---------- Limite de tentativas de login (por IP, em ficheiro temporario) ----------

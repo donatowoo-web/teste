@@ -1355,7 +1355,17 @@ export default function BackofficePage() {
     for (let i = 0; i < 360; i++) {
       await new Promise((r) => setTimeout(r, 5000));
       try {
-        const res = await fetch(`/api/deploy-status.php?since=${encodeURIComponent(since)}`);
+        const res = await fetch(`/api/deploy-status.php?since=${encodeURIComponent(since)}`, {
+          credentials: "same-origin",
+          headers: BO_HEADERS,
+        });
+        if (res.status === 401) {
+          // Sessao expirada a meio: a publicacao continua no servidor, mas nao a conseguimos seguir.
+          setDeployState("");
+          showStatus("Sessao expirada. Entra de novo para ver o estado da publicacao.", true);
+          setDeploying(false);
+          return;
+        }
         const data = await res.json();
         const label = stateLabels[data.state] || data.state;
         setDeployState(label);
@@ -1379,8 +1389,15 @@ export default function BackofficePage() {
     try {
       const res = await fetch("/api/trigger-deploy.php", {
         method: "POST",
-        headers: { "X-Deploy-Secret": "eva-deploy-2026-secret-key" },
+        credentials: "same-origin",
+        headers: BO_HEADERS,
       });
+      if (res.status === 401) {
+        showStatus("Sessao expirada. Entra de novo para publicar.", true);
+        setDeploying(false);
+        setDeployState("");
+        return;
+      }
       if (res.ok) {
         const data = await res.json().catch(() => null);
         setDeployState("Na fila...");

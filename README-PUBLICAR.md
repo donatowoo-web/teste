@@ -27,6 +27,15 @@ Botão Publicar ──> /api/trigger-deploy.php (no teu servidor)
 A barra de progresso lê o estado real no GitHub através de
 `/api/deploy-status.php`.
 
+**Quem pode publicar:** só quem entrou no backoffice. O botão Publicar e a barra de progresso
+enviam o cookie de sessão do login e o cabeçalho `X-Backoffice: 1`; sem sessão válida,
+`trigger-deploy.php` e `deploy-status.php` respondem 401. A verificação da sessão está num só
+sítio, `public/api/_backoffice_session.php` (não é acessível diretamente). Já não existe nenhum
+segredo fixo de deploy no código.
+
+`public/api/deploy-hook.php` (antigo receptor de `.tar.gz`) está **desligado** (responde 410):
+ninguém o usava e o segredo dele estava no repositório público.
+
 ## Estrutura real do servidor (FTP)
 
 - Ligação: `km31109.keymachine.de:21`, utilizador `evaplaceftp`, **FTPS** (TLS).
