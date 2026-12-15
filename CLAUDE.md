@@ -60,6 +60,7 @@ O PC onde isto corre pode ter pouca memória: corre **um** build de cada vez e n
 | Artigos do blog (template) | `app/[slug]/`, `app/blog/` |
 | Landing da campanha Evaplace × Esquadro | `app/campanha-projeto/` |
 | Backoffice (artigos, casas, textos, Publicar) | `app/backoffice/` |
+| Login e acesso ao Sanity do backoffice (servidor, PHP) | `public/api/backoffice.php` — segredos `.sanity_write_token` e `.backoffice_password` ficam no servidor, nunca no código |
 | Atribuição de campanhas (UTM) | `app/lib/attribution.ts` |
 | Configuração do Sanity | `sanity.config.ts`, `sanity/` |
 | Como publicar (para pessoas) | `README-PUBLICAR.md` |

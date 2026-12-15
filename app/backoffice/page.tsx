@@ -8,16 +8,11 @@ import { portableTextToHtml, htmlToPortableText, rand, insertFormCard, formCardH
 import TituloSeoField from "./components/TituloSeoField";
 import { limparTituloSeo, patchTituloSeo } from "./tituloSeo";
 
-// ─── Sanity Config ───
-const PROJECT_ID = "onxd36ek";
-const DATASET = "production";
-const API_VERSION = "2024-01-01";
-const TOKEN = process.env.NEXT_PUBLIC_SANITY_WRITE_TOKEN || "";
-const BACKOFFICE_PW = "eva";
-
-const SANITY_API = `https://${PROJECT_ID}.api.sanity.io/v${API_VERSION}`;
-const GH_DEPLOY_TOKEN = process.env.NEXT_PUBLIC_GH_DEPLOY_TOKEN || "";
-const GH_REPO = process.env.NEXT_PUBLIC_GH_REPO || "";
+// ─── Acesso ao Sanity ───
+// O token de escrita e a palavra-passe vivem só no servidor (public/api/backoffice.php).
+// Aqui não há segredos: tudo passa por esse ficheiro, que exige o cookie de sessão.
+const BO_API = "/api/backoffice.php";
+const BO_HEADERS = { "X-Backoffice": "1" };
 
 // ─── Types ───
 type SanityImage = {
@@ -70,57 +65,56 @@ type PageDoc = {
   sectionsData?: string;
 };
 
-// ─── Sanity Helpers ───
-async function sanityFetch(query: string) {
-  // Try authenticated API first, fall back to CDN
-  if (TOKEN) {
-    try {
-      const url = `${SANITY_API}/data/query/${DATASET}?query=${encodeURIComponent(query)}&tag=backoffice`;
-      const res = await fetch(url, {
-        headers: { Authorization: `Bearer ${TOKEN}` },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        return data.result;
-      }
-    } catch { /* fall through to CDN */ }
+// ─── Sanity Helpers (via servidor) ───
+class SessaoExpirada extends Error {
+  constructor() {
+    super("Sessão expirada. Entra de novo.");
   }
-  // Fallback: CDN (no auth needed for reads)
-  const cdnUrl = `https://${PROJECT_ID}.apicdn.sanity.io/v${API_VERSION}/data/query/${DATASET}?query=${encodeURIComponent(query)}`;
-  const cdnRes = await fetch(cdnUrl);
-  const cdnData = await cdnRes.json();
-  return cdnData.result;
+}
+
+// Quando o servidor responde 401 (sessão caducada), avisa o ecrã para voltar ao login.
+function sessaoCaducou(): never {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("backoffice:sessao-expirada"));
+  throw new SessaoExpirada();
+}
+
+async function boErro(res: Response, padrao: string): Promise<Error> {
+  const err = await res.json().catch(() => null);
+  const msg = err?.error?.description || (typeof err?.error === "string" ? err.error : "") || padrao;
+  return new Error(msg);
+}
+
+async function sanityFetch(query: string) {
+  const res = await fetch(`${BO_API}?action=query`, {
+    method: "POST",
+    headers: { ...BO_HEADERS, "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
+  });
+  if (res.status === 401) sessaoCaducou();
+  if (!res.ok) throw await boErro(res, "Erro ao ler os dados");
+  const data = await res.json();
+  return data.result;
 }
 
 async function sanityMutate(mutations: any[]) {
-  const res = await fetch(`${SANITY_API}/data/mutate/${DATASET}`, {
+  const res = await fetch(`${BO_API}?action=mutate`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${TOKEN}`,
-    },
+    headers: { ...BO_HEADERS, "Content-Type": "application/json" },
     body: JSON.stringify({ mutations }),
   });
-  if (!res.ok) {
-    const err = await res.json();
-    throw new Error(err.error?.description || "Erro ao guardar");
-  }
+  if (res.status === 401) sessaoCaducou();
+  if (!res.ok) throw await boErro(res, "Erro ao guardar");
   return res.json();
 }
 
 async function uploadImage(file: File): Promise<{ id: string; url: string }> {
-  const res = await fetch(
-    `${SANITY_API}/assets/images/${DATASET}?filename=${encodeURIComponent(file.name)}`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": file.type,
-        Authorization: `Bearer ${TOKEN}`,
-      },
-      body: file,
-    }
-  );
-  if (!res.ok) throw new Error("Erro ao enviar imagem");
+  const res = await fetch(`${BO_API}?action=upload&filename=${encodeURIComponent(file.name)}`, {
+    method: "POST",
+    headers: { ...BO_HEADERS, "Content-Type": file.type },
+    body: file,
+  });
+  if (res.status === 401) sessaoCaducou();
+  if (!res.ok) throw await boErro(res, "Erro ao enviar imagem");
   const data = await res.json();
   return { id: data.document._id, url: data.document.url };
 }
@@ -1023,14 +1017,21 @@ export default function BackofficePage() {
     setTimeout(() => setStatus(""), 3000);
   }, []);
 
-  // Check saved session
+  // Sessão: o servidor diz se o cookie ainda é válido (nada fica guardado no browser)
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const saved = sessionStorage.getItem("backoffice_auth");
-      if (saved === "true") {
-        setView("list");
-      }
-    }
+    let cancelado = false;
+    fetch(`${BO_API}?action=session`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!cancelado && d?.authenticated) setView("list");
+      })
+      .catch(() => {});
+    const aoExpirar = () => setView("login");
+    window.addEventListener("backoffice:sessao-expirada", aoExpirar);
+    return () => {
+      cancelado = true;
+      window.removeEventListener("backoffice:sessao-expirada", aoExpirar);
+    };
   }, []);
 
   // Fetch posts
@@ -1316,14 +1317,24 @@ export default function BackofficePage() {
     setSavingCopy(false);
   }
 
-  function handleLogin(e: React.FormEvent) {
+  async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
-    if (password === BACKOFFICE_PW) {
-      sessionStorage.setItem("backoffice_auth", "true");
-      setView("list");
-      setLoginError("");
-    } else {
-      setLoginError("Password incorreta");
+    setLoginError("");
+    try {
+      const res = await fetch(`${BO_API}?action=login`, {
+        method: "POST",
+        headers: { ...BO_HEADERS, "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (res.ok) {
+        setPassword("");
+        setView("list");
+        return;
+      }
+      const err = await res.json().catch(() => null);
+      setLoginError(err?.error || "Não foi possível entrar");
+    } catch {
+      setLoginError("Sem ligação ao servidor");
     }
   }
 
@@ -1387,8 +1398,8 @@ export default function BackofficePage() {
     }
   }
 
-  function handleLogout() {
-    sessionStorage.removeItem("backoffice_auth");
+  async function handleLogout() {
+    await fetch(`${BO_API}?action=logout`, { method: "POST", headers: BO_HEADERS }).catch(() => {});
     setView("login");
     setPassword("");
   }
