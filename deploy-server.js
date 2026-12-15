@@ -7,7 +7,13 @@ const { execSync } = require("child_process");
 const path = require("path");
 
 const PORT = 4567;
-const SECRET = "eva-deploy-2026-secret-key";
+// O segredo NAO vive no codigo (o repositorio e publico): vem da variavel de ambiente.
+//   DEPLOY_SECRET=<segredo> node deploy-server.js
+const SECRET = process.env.DEPLOY_SECRET || "";
+if (!SECRET) {
+  console.error("Falta a variavel de ambiente DEPLOY_SECRET. Exemplo: DEPLOY_SECRET=... node deploy-server.js");
+  process.exit(1);
+}
 const PROJECT_DIR = __dirname;
 
 const server = http.createServer((req, res) => {
