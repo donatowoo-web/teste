@@ -126,6 +126,17 @@
     Deny from all
   </IfModule>
 </Files>
+# Segredos do backoffice (token do Sanity, palavra-passe, segredo da sessao):
+# se o alojamento os guardar na raiz do site, a web nunca os serve.
+<FilesMatch "^\.(sanity_write_token|backoffice_password|backoffice_session_secret)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
 <Files ".ftp-deploy-sync-state.json">
   <IfModule mod_authz_core.c>
     Require all denied
