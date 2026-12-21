@@ -13,9 +13,9 @@ import styles from "./AvisoFerias.module.css";
    Muda também o nome do cookie — senão quem já fechou o aviso anterior nunca
    chega a ver o novo.
    ============================================================================ */
-const INICIO = "2026-08-14"; // primeiro dia em que aparece
-const FIM = "2026-09-01"; // deixa de aparecer neste dia
-const COOKIE = "avisoFerias2026";
+const INICIO = "2026-12-21"; // primeiro dia em que aparece
+const FIM = "2027-01-04"; // deixa de aparecer neste dia
+const COOKIE = "avisoFeriasNatal2026";
 
 /* ------------------------------------------------------------------------- */
 
@@ -124,11 +124,11 @@ export default function AvisoFerias() {
         </button>
 
         <h2 id="aviso-ferias-titulo" className={styles.titulo}>
-          Vamos estar de férias
+          Férias de Natal
         </h2>
 
         <p className={styles.texto}>
-          De 17 a 31 de agosto. Regressamos a 1 de setembro.
+          Estamos de férias de 23 de dezembro a 3 de janeiro. Regressamos a 4 de janeiro. Boas festas!
         </p>
 
         <button className={styles.btn} onClick={fechar}>

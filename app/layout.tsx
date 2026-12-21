@@ -77,7 +77,7 @@ export default function RootLayout({
         <CookieBanner />
 
         {/* Aviso de ferias — espera pelo consentimento antes de abrir.
-            Desliga-se sozinho a 1 de setembro de 2026 (ver AvisoFerias.tsx). */}
+            Desliga-se sozinho a 4 de janeiro de 2027 (ver AvisoFerias.tsx). */}
         <AvisoFerias />
       </body>
     </html>
