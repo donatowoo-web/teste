@@ -51,9 +51,37 @@ function pasta_fila() {
     return $d;
 }
 
+// No servidor da keymachine, o DNS local responde a «stavora.pt» com o PRÓPRIO servidor
+// (há lá um domínio stavora.pt configurado), e o certificado não bate certo. Por isso o
+// endereço verdadeiro é pedido a um DNS público (Cloudflare, por HTTPS) e guardado 1 hora.
+// Se isso falhar, o curl usa o DNS normal.
+function stavora_ip() {
+    $cache = pasta_fila() . '/.ip';
+    $linha = @file_get_contents($cache);
+    if ($linha && preg_match('/^([0-9.]+)\|(\d+)$/', trim($linha), $m) && time() - (int) $m[2] < 3600) return $m[1];
+    $ch = curl_init('https://cloudflare-dns.com/dns-query?name=stavora.pt&type=A');
+    curl_setopt_array($ch, array(
+        CURLOPT_HTTPHEADER     => array('Accept: application/dns-json'),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 3,
+        CURLOPT_TIMEOUT        => 5,
+    ));
+    $r = json_decode((string) curl_exec($ch), true);
+    curl_close($ch);
+    foreach ((array) ($r['Answer'] ?? array()) as $a) {
+        if ((int) ($a['type'] ?? 0) === 1 && filter_var($a['data'] ?? '', FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            @file_put_contents($cache, $a['data'] . '|' . time(), LOCK_EX);
+            return $a['data'];
+        }
+    }
+    return '';
+}
+
 /** Envia um corpo à Stavora. Devolve [código HTTP (0 = sem resposta), resposta JSON ou null]. */
 function enviar_stavora($chave, $corpo) {
     $ch = curl_init(STAVORA_URL);
+    $ip = stavora_ip();
+    if ($ip !== '') curl_setopt($ch, CURLOPT_RESOLVE, array('stavora.pt:443:' . $ip));
     curl_setopt_array($ch, array(
         CURLOPT_POST           => true,
         CURLOPT_POSTFIELDS     => para_json($corpo),
@@ -188,7 +216,7 @@ $corpo = array(
     'nome'                    => campo('Nome', 200),
     'email'                   => $email,
     'telefone'                => $telefone,
-    'respostas'               => $respostas,
+    'respostas'               => (object) $respostas, // vazio tem de ir como {} e não []
     // O formulário só pede a aceitação da política de privacidade, não marketing.
     'consentimento_marketing' => false,
 );
