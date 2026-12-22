@@ -334,6 +334,16 @@ export default function LeadForm({
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
+      // Cópia para a Stavora (CRM), pelo servidor do site, que guarda a chave da API.
+      // Não espera nem mostra erro: a lead já está no Make. keepalive deixa o pedido
+      // terminar mesmo com a mudança para /obrigado/.
+      fetch("/api/lead-stavora.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+        keepalive: true,
+      }).catch(() => {});
+
       // Um push por lead, só depois do envio bem-sucedido.
       enviadoRef.current = true;
       setEnviado(true);
