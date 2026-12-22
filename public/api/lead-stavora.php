@@ -26,12 +26,21 @@ const STAVORA_ESPERAS = array(60, 300, 900); // segundos até cada nova tentativ
 
 function responder($code, $dados) {
     http_response_code($code);
-    echo json_encode($dados, JSON_UNESCAPED_UNICODE);
+    echo para_json($dados);
     exit;
 }
 
+// O error_log() do PHP está desligado neste servidor: registo próprio, ao lado da fila.
+// Só códigos e lead_id, nunca nome, email ou telefone.
 function registar($msg) {
-    error_log('lead-stavora: ' . $msg);
+    $f = pasta_fila() . '/registo.log';
+    @file_put_contents($f, date('c') . ' ' . $msg . "\n", FILE_APPEND | LOCK_EX);
+    @chmod($f, 0600);
+}
+
+// Texto com bytes que não são UTF-8 válido é trocado por �, em vez de o JSON falhar inteiro.
+function para_json($v) {
+    return json_encode($v, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 }
 
 function pasta_fila() {
@@ -47,7 +56,7 @@ function enviar_stavora($chave, $corpo) {
     $ch = curl_init(STAVORA_URL);
     curl_setopt_array($ch, array(
         CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode($corpo, JSON_UNESCAPED_UNICODE),
+        CURLOPT_POSTFIELDS     => para_json($corpo),
         CURLOPT_HTTPHEADER     => array('Authorization: Bearer ' . $chave, 'Content-Type: application/json'),
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 5,
@@ -82,7 +91,7 @@ function resumo_erro($code, $json, $leadId) {
 function guardar_na_fila($corpo, $tentativa) {
     $item = array('corpo' => $corpo, 'tentativa' => $tentativa, 'quando' => time() + STAVORA_ESPERAS[$tentativa - 1]);
     $f = pasta_fila() . '/' . preg_replace('/[^A-Za-z0-9_-]/', '_', $corpo['lead_id']) . '.json';
-    @file_put_contents($f, json_encode($item, JSON_UNESCAPED_UNICODE), LOCK_EX);
+    @file_put_contents($f, para_json($item), LOCK_EX);
     @chmod($f, 0600);
 }
 
@@ -105,7 +114,7 @@ function tratar_fila($chave) {
         } elseif (temporario($code) && $t < count(STAVORA_ESPERAS)) {
             $item['tentativa'] = $t + 1;
             $item['quando'] = time() + STAVORA_ESPERAS[$t];
-            @file_put_contents($f, json_encode($item, JSON_UNESCAPED_UNICODE), LOCK_EX);
+            @file_put_contents($f, para_json($item), LOCK_EX);
         } else {
             registar('desisti depois de ' . $t . ' tentativas: ' . resumo_erro($code, $json, $item['corpo']['lead_id']));
             @rename($f, $f . '.falhou');
@@ -191,7 +200,7 @@ if ($code === 200 || $code === 201) {
     responder(200, array(
         'ok'         => true,
         'estado'     => $code === 201 ? 'criada' : 'ja existia',
-        'negocio_id' => $json['negocio_id'] ?? ($json['data']['negocio_id'] ?? null),
+        'negocio_id' => $json['dados']['negocio_id'] ?? ($json['negocio_id'] ?? null),
     ));
 }
 
