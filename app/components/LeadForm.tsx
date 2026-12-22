@@ -335,9 +335,11 @@ export default function LeadForm({
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       // Cópia para a Stavora (CRM), pelo servidor do site, que guarda a chave da API.
-      // Não espera nem mostra erro: a lead já está no Make. keepalive deixa o pedido
-      // terminar mesmo com a mudança para /obrigado/.
-      fetch("/api/lead-stavora.php", {
+      // Nome neutro («pedido») de propósito: endereços com «lead» são cortados por
+      // bloqueadores de anúncios. Nunca mostra erro (a lead já está no Make); espera
+      // no máximo 2 s antes de seguir para /obrigado/, e keepalive deixa o pedido
+      // terminar mesmo depois da mudança de página.
+      const copiaStavora = fetch("/api/pedido.php", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString(),
@@ -347,7 +349,10 @@ export default function LeadForm({
       // Um push por lead, só depois do envio bem-sucedido.
       enviadoRef.current = true;
       setEnviado(true);
-      await pushEsperar(eventoDataLayer(r, formId, leadId));
+      await Promise.all([
+        pushEsperar(eventoDataLayer(r, formId, leadId)),
+        Promise.race([copiaStavora, new Promise((ok) => setTimeout(ok, 2000))]),
+      ]);
       window.location.href = "/obrigado/";
     } catch {
       setErro(T.erroEnvio);
